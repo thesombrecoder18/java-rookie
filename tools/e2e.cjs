@@ -122,17 +122,116 @@ async function toutDevoiler(p) {
   verifier(!deborde, "mobile 375 px : pas de défilement horizontal de la page");
   if (CAPTURES) await mob.screenshot({ path: CAPTURES + "/lecon-mobile.png", fullPage: true });
 
+  console.log("Navigation mobile first : onglets en bas sur téléphone, liens en haut sur ordinateur");
+  const barre = await mob.evaluate(() => {
+    const n = document.querySelector(".nav-liens"), r = n.getBoundingClientRect();
+    const liens = [...n.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height > 0);
+    return {
+      fixe: getComputedStyle(n).position === "fixed", enBas: Math.abs(r.bottom - window.innerHeight) <= 1,
+      libelles: liens.map((a) => a.textContent.trim()).join(","),
+      hauteurMin: Math.min(...liens.map((a) => a.getBoundingClientRect().height)),
+      reserve: parseFloat(getComputedStyle(document.body).paddingBottom) >= r.height,
+      menu: !!document.querySelector(".menu-btn"),
+    };
+  });
+  verifier(barre.fixe && barre.enBas, "téléphone : la barre d'onglets est fixée en bas de l'écran");
+  verifier(barre.libelles === "Parcours,Khint,Lexique", "téléphone : 3 onglets (Parcours, Khint, Lexique) " + barre.libelles);
+  verifier(barre.hauteurMin >= 44, "téléphone : onglets d'au moins 44 px de haut (" + Math.round(barre.hauteurMin) + ")");
+  verifier(barre.reserve, "téléphone : la place de la barre est réservée en bas de page (rien n'est masqué)");
+  verifier(!barre.menu, "plus de bouton « Menu »");
+  const etroit = await nouvellePage(nav, 360);
+  const debordent360 = [];
+  for (const url of ["index.html", "lexique.html", "module.html?m=m02-variables", "lecon.html?l=m04-l04"]) {
+    await etroit.goto(RACINE + url);
+    await etroit.waitForTimeout(150);
+    if (await etroit.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) debordent360.push(url);
+  }
+  verifier(debordent360.length === 0, "360 px : accueil, lexique, fiche et leçon sans défilement horizontal " + debordent360.join(" "));
+  await etroit.goto(RACINE + "lexique.html");
+  verifier(await etroit.$eval(".nav-liens a[aria-current]", (a) => a.textContent.trim()) === "Lexique", "l'onglet de la page courante est marqué (aria-current)");
+  await etroit.close();
+  const large = await nouvellePage(nav, 1280);
+  await large.goto(RACINE + "index.html");
+  const haut = await large.evaluate(() => {
+    const n = document.querySelector(".nav-liens"), r = n.getBoundingClientRect();
+    return { fixe: getComputedStyle(n).position === "fixed", top: r.top,
+      liens: [...n.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height > 0).length,
+      icones: [...n.querySelectorAll("svg")].filter((x) => x.getBoundingClientRect().height > 0).length };
+  });
+  verifier(!haut.fixe && haut.top < 60 && haut.liens === 4 && haut.icones === 0, "ordinateur : 4 liens en haut, sans icône, pas de barre en bas");
+  await large.close();
+
   console.log("Toutes les leçons à 375 px");
   const ids = await mob.evaluate(() => JR.toutesLecons().map((l) => l.id));
-  const debordent = [];
+  const debordent = [], absentes = [];
   for (const id of ids) {
     await mob.goto(RACINE + "lecon.html?l=" + id);
-    await mob.waitForSelector("section.etape");
+    await mob.waitForSelector("section.etape, .encadre.piege");
+    if (!(await mob.$("section.etape"))) { absentes.push(id); continue; }   // leçon déclarée mais pas encore écrite
     await toutDevoiler(mob);
     if (await mob.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) debordent.push(id);
   }
   verifier(debordent.length === 0, "aucune des " + ids.length + " leçons ne déborde à 375 px " + debordent.join(" "));
+  verifier(absentes.length === 0, "toutes les leçons du parcours sont écrites " + absentes.join(" "));
   verifier(mob.erreurs.length === 0, "aucune erreur JavaScript sur les leçons " + mob.erreurs.join(" | "));
+
+  console.log("Khint : épreuves, sujet, correction, PDF reconstruit");
+  const kh = await nouvellePage(nav, 375);
+  await kh.goto(RACINE + "khint.html");
+  await kh.waitForSelector(".epreuve-carte");
+  const nbEpreuves = await kh.evaluate(() => JR.epreuves.length);
+  verifier(nbEpreuves > 0 && await kh.$$eval(".epreuve-carte", (c) => c.length) === nbEpreuves, "Khint liste les " + nbEpreuves + " épreuves");
+  verifier(await kh.$eval('.nav-liens a[href="khint.html"]', (a) => a.getAttribute("aria-current")) === "page", "l'onglet Khint est marqué comme page courante");
+  const idsEpreuves = await kh.evaluate(() => JR.epreuves.map((e) => e.id));
+  const debordeKhint = [];
+  for (const largeur of [360, 375]) {
+    await kh.setViewportSize({ width: largeur, height: 760 });
+    for (const url of ["khint.html"].concat(idsEpreuves.map((i) => "epreuve.html?e=" + i), idsEpreuves.map((i) => "epreuve.html?e=" + i + "#correction"))) {
+      await kh.goto(RACINE + url);
+      await kh.waitForSelector(url === "khint.html" ? ".epreuve-carte" : ".onglets");
+      await kh.$$eval("details", (ds) => ds.forEach((d) => { d.open = true; }));
+      if (await kh.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) debordeKhint.push(url + "@" + largeur);
+    }
+  }
+  verifier(debordeKhint.length === 0, "Khint et les épreuves ne débordent ni à 360 ni à 375 px " + debordeKhint.join(" "));
+
+  await kh.goto(RACINE + "epreuve.html?e=" + idsEpreuves[0]);
+  await kh.waitForSelector(".feuille");
+  verifier(await kh.$eval("#panneau-sujet", (x) => !x.hidden) && await kh.$eval("#panneau-correction", (x) => x.hidden), "l'épreuve s'ouvre sur le sujet");
+  verifier((await kh.textContent(".feuille")).includes("Exercice"), "la feuille du sujet affiche les exercices");
+  await kh.focus("#onglet-sujet");
+  await kh.keyboard.press("ArrowRight");
+  verifier(await kh.$eval("#panneau-correction", (x) => !x.hidden), "onglets utilisables au clavier (flèche droite → correction)");
+  const nbQuestions = await kh.$$eval(".question", (q) => q.length);
+  verifier(nbQuestions > 0, "la correction affiche ses questions (" + nbQuestions + ")");
+  const q1 = await kh.$(".question");
+  verifier(!(await q1.$eval(".voir-correction", (d) => d.open)), "la réponse est cachée tant qu'on ne l'a pas demandée");
+  const essai = await q1.$(".question-essai .quiz");
+  if (essai) {
+    for (const o of await essai.$$(".opt")) { if (!(await o.isDisabled())) await o.click(); }
+    verifier((await (await essai.$(".verdict")).textContent()).includes("Bravo"), "le QCM de l'épreuve est rejouable");
+  }
+  await (await q1.$(".voir-correction summary")).click();
+  verifier((await (await q1.$(".reponse")).textContent()).length > 10, "la réponse s'affiche à la demande");
+  await (await q1.$(".question-solution > .bouton")).click();
+  await kh.goto(RACINE + "khint.html");
+  await kh.waitForSelector(".epreuve-carte");
+  verifier((await kh.textContent("#khint-liste")).includes("1 / "), "la question comprise est comptée sur la liste");
+  verifier(kh.erreurs.length === 0, "aucune erreur JavaScript (Khint) " + kh.erreurs.join(" | "));
+
+  /* Aucun PDF n'est stocké : il est reconstruit par imprimer.html + l'impression du navigateur. */
+  for (const doc of ["sujet", "correction"]) {
+    const imp = await nouvellePage(nav, 794);
+    await imp.goto(RACINE + "imprimer.html?e=" + idsEpreuves[0] + "&doc=" + doc + "&auto=0");
+    await imp.waitForSelector("body[data-pret]");
+    await imp.emulateMedia({ media: "print" });
+    const aideCachee = await imp.$eval(".impression-aide", (x) => getComputedStyle(x).display === "none");
+    const interactifs = await imp.$$eval("#impression button, #impression textarea, #impression input", (x) => x.filter((e) => getComputedStyle(e).display !== "none").length);
+    const pdf = await imp.pdf({ format: "A4" });
+    verifier(pdf.length > 15000 && pdf.slice(0, 5).toString() === "%PDF-", "PDF du " + doc + " reconstruit (" + Math.round(pdf.length / 1024) + " Ko)");
+    verifier(aideCachee && interactifs === 0, "PDF du " + doc + " : ni aide ni élément interactif imprimé");
+    await imp.close();
+  }
 
   await nav.close();
   console.log(echecs.length ? `\n✘ ${echecs.length} échec(s)` : "\n✔ Tous les tests passent");
