@@ -46,5 +46,18 @@ Il ne remplace jamais l'explication technique. Il n'infantilise pas.
 
 ## Périmètre (décision de l'utilisateur, prioritaire sur tout le reste)
 Ce n'est PAS un cours complet : juste les bases, à l'échelle d'Algo Rookie. **Environ 2 h 30 au total**, 6 modules, ~27 leçons de 5-6 min.
+S'y ajoutent, à la demande de l'utilisateur (2026-10-11) : un module 7 **optionnel** « Objectif DS » et la rubrique **Khint** (anciennes épreuves corrigées). Le but premier reste de COMPRENDRE la POO avec Java ; réussir le DS en découle.
 Contenu : fondamentaux du langage (les slides fournies) + approche objet (partie 1 du cours, avec un aperçu Java : classe, new, constructeur, private/get/set, héritage) + un court aperçu des exceptions et des interfaces.
 Pas de modules tableaux, String, dates, enums, JDBC (au plus une ligne « pour aller plus loin »). « Personne n'aura la patience » de 16 h.
+
+## Mobile first (directive de l'utilisateur, 2026-10-11)
+Les étudiants apprennent surtout sur leur téléphone. Toute page se conçoit et se teste d'abord à 360-390 px :
+styles de base pour le mobile, `@media (min-width)` pour les écrans plus larges, navigation au pouce (onglets en bas),
+cibles tactiles d'au moins 44 px, texte d'au moins 16 px, code qui défile dans sa boîte et jamais la page.
+
+## Khint : les anciennes épreuves (enjeu : la réussite d'étudiants)
+- Aucun PDF dans le projet : sujets et corrections en `.md` ; le PDF est reconstruit par l'application.
+- Un sujet est un document officiel : retranscrit mot pour mot, jamais corrigé. Une coquille du sujet se signale dans la correction.
+- Une correction n'affirme rien qui n'ait été prouvé par compilation et exécution. Les copies d'étudiants ne sont ni publiées, ni citées, ni nommées.
+- Quand l'énoncé est ambigu, la correction le dit et explique l'interprétation retenue. On reprend le barème officiel, sans en inventer.
+- Corrections simples à comprendre : la réponse à écrire sur la copie, puis le pourquoi, le piège à retenir, et la leçon à revoir.
