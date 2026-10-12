@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta name="theme-color" content="#1D5E86">
@@ -11,18 +11,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/styles.css">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/composants.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/grand-ecran.css">
 </head>
 <body>
 <a class="skip" href="#principal">Aller au contenu</a>
 <header class="nav">
   <div class="nav-inner">
     <a class="marque" href="index.html"><img class="marque-logo" src="assets/logo.svg" alt="" width="30" height="30">Java <span class="pas">Rookie</span></a>
-    <button class="menu-btn" aria-expanded="false" aria-label="Ouvrir le menu">Menu</button>
     <nav class="nav-liens" aria-label="Navigation principale">
-      <a href="index.html" aria-current="page">Parcours</a>
-      <a href="lexique.html">Lexique</a>
-      <a href="index.html#le-cours">Le cours</a>
+      <a href="index.html" aria-current="page"><svg class="nav-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></svg>Parcours</a>
+      <a href="khint.html"><svg class="nav-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg>Khint</a>
+      <a href="lexique.html"><svg class="nav-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10.4 5.3 8.2 4.75 5 4.75a1 1 0 0 0-1 1v11.5a1 1 0 0 0 1 1c3.2 0 5.4.55 7 1.75 1.6-1.2 3.8-1.75 7-1.75a1 1 0 0 0 1-1V5.75a1 1 0 0 0-1-1c-3.2 0-5.4.55-7 1.75z"/><path d="M12 6.5V20"/></svg>Lexique</a>
+      <a class="nav-grand" href="index.html#le-cours">Le cours</a>
     </nav>
   </div>
 </header>
@@ -33,7 +36,7 @@
     <div>
       <span class="tag">Débutant absolu · aucun prérequis en Java</span>
       <h1>Apprendre Java, une petite leçon à la fois.</h1>
-      <p class="accroche">Environ 3 h au total, en 27 petites leçons de 7 minutes. Une seule idée à chaque fois. Des exemples de quelques lignes, des dessins pour comprendre, et une question rapide pour vérifier que c'est acquis.</p>
+      <p class="accroche">Les bases en 3 h environ : 27 petites leçons de 7 minutes. Une seule idée à chaque fois. Des exemples de quelques lignes, des dessins pour comprendre, et une question rapide pour vérifier que c'est acquis.</p>
       <div class="cta-row">
         <a class="bouton" id="reprendre" href="lecon.html">Commencer la première leçon</a>
         <a class="bouton fantome" href="#parcours-titre">Voir le parcours</a>
@@ -73,7 +76,8 @@
   <div class="grille">
     <div class="info-carte"><div class="t">L'ordre</div><p>Il diffère un peu de celui des slides : on construit d'abord des bases solides (variables, conditions, boucles, méthodes), puis on passe aux objets, quand tu as du code pour les comprendre.</p></div>
     <div class="info-carte"><div class="t">Les précisions</div><p>Quand un support contient une imprécision, la leçon le signale dans un encadré <strong>« Précision sur le support du cours »</strong>, pour que tu ne sois pas piégé.</p></div>
-    <div class="info-carte"><div class="t">Juste les bases</div><p>Ce n'est pas un cours complet. Tableaux, chaînes, exceptions, interfaces ou JDBC sont présentés comme « la suite » à la fin du parcours : compare avec tes notes de cours.</p></div>
+    <div class="info-carte"><div class="t">Préparer le DS</div><p>Le module optionnel <a href="#m07-objectif-ds">Objectif DS</a> et la rubrique <a href="khint.html">Khint</a> (anciennes épreuves corrigées) t'entraînent à ce qui tombe vraiment au devoir surveillé.</p></div>
+    <div class="info-carte"><div class="t">Juste les bases</div><p>Ce n'est pas un cours complet. Chaînes, interfaces ou JDBC sont présentés comme « la suite » à la fin du parcours : compare avec tes notes de cours.</p></div>
   </div>
   <p class="mut">Tu viens d'<a href="../algo-rookie/index.html">Algo Rookie</a> ? Bonne nouvelle : les idées sont les mêmes, seule la façon de les écrire change.</p>
 </div>
@@ -82,7 +86,7 @@
 <footer class="pied">
   <div class="pied-inner">
     <div><strong>Java Rookie</strong> · Accompagne le cours « Programmation orientée-objet : Java » du Pr. Samba DIAW<br>Département Génie Informatique, ESP-UCAD, Dakar.</div>
-    <div><a href="index.html">Parcours</a> · <a href="lexique.html">Lexique</a><br><span class="mut">Ta progression est enregistrée dans ce navigateur.</span></div>
+    <div><a href="index.html">Parcours</a> · <a href="khint.html">Khint</a> · <a href="lexique.html">Lexique</a> · <a href="index.html#le-cours">Le cours</a><br><span class="mut">Ta progression est enregistrée dans ce navigateur.</span></div>
   </div>
 </footer>
 <script src="assets/js/noyau.js"></script>

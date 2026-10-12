@@ -1,0 +1,132 @@
+/* =========================================================================
+   Java Rookie — améliorations pour les écrans plus larges
+   Toutes les requêtes min-width du site sont ICI, et nulle part ailleurs.
+     A. 640 px et plus : tablette (plus d'air, blocs côte à côte)
+     B. 960 px et plus : ordinateur (liens en haut, sommaire en colonne, plus de barre d'onglets)
+   À charger en dernier, après base.css, composants.css et pages.css.
+   ========================================================================= */
+
+/* ---------- A. Tablette : 640 px et plus ---------- */
+@media (min-width: 640px) {
+  :root {
+    --gouttiere: 1.2rem;
+    --pad: 1.1rem 1.25rem;
+    --pad-code: .9rem 1.1rem;
+    --section: 3rem;
+  }
+
+  .wrap.etroit { padding-top: var(--e6); padding-bottom: 5rem; }
+  .pied-inner { padding: var(--e6) var(--gouttiere); gap: var(--e5); }
+
+  /* code et console */
+  .code-barre { padding-left: 1.1rem; }
+  .console { padding: .55rem 1.1rem .7rem; }
+  .trace-code, .trace-mem { padding: 1rem 1.1rem; }
+
+  /* illustrations : la taille de lecture normale */
+  figure.illus { padding: var(--pad); }
+  pre.ascii { font-size: .9rem; }
+
+  /* blocs côte à côte */
+  details.decompo li { grid-template-columns: minmax(0, auto) 1fr; gap: var(--e4); justify-items: stretch; }
+  .trace { grid-template-columns: 1.1fr .9fr; }
+  .compare-grille { grid-template-columns: 1fr 1fr; }
+  .memoire { grid-template-columns: 1fr 1.3fr; }
+
+  /* boutons d'action : leur largeur naturelle */
+  .predire-actions > .bouton, .exo-bilan > .bouton, .trace-cmd button { flex: 0 1 auto; }
+  .hero .cta-row .bouton { flex: 0 1 auto; min-height: var(--cible); }
+  .valider .bouton { width: auto; min-width: min(100%, 18rem); min-height: var(--cible); }
+
+  /* fin de leçon */
+  .retenir-fin { padding: var(--e4) var(--e5) var(--e5); }
+  .nav-chap a { align-items: stretch; }
+  .nav-chap .suiv { order: 0; text-align: right; align-items: flex-end; }
+
+  /* accueil */
+  .hero .accroche { font-size: 1.15rem; }
+  .a-revoir { padding: var(--e1) var(--e5) var(--e4); }
+  details.module > summary { grid-template-columns: auto minmax(0, 1fr) auto auto; gap: var(--e4); align-items: center; padding: .85rem 1.1rem; }
+  details.module > summary::after { grid-column: auto; grid-row: auto; align-self: auto; }
+  .mod-etat { grid-column: auto; grid-row: auto; display: grid; text-align: right; font-size: .85rem; }
+  .mod-etat small::before { content: none; }
+  ol.lecons { padding: var(--e2) var(--e3); }
+}
+
+/* Raccourci clavier : seulement s'il y a de la place ET un vrai clavier */
+@media (min-width: 640px) and (pointer: fine) {
+  .raccourci { display: inline; }
+}
+
+/* ---------- B. Ordinateur : 960 px et plus ---------- */
+@media (min-width: 960px) {
+  :root {
+    --onglets: 0rem;        /* plus de barre d'onglets en bas */
+    --decalage: 4.5rem;     /* la barre du haut est collante */
+  }
+  body { padding-bottom: 0; }
+
+  /* Navigation : barre du haut collante, liens à droite, sans icônes */
+  .nav {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(233,238,241,.92); backdrop-filter: blur(8px);
+  }
+  .nav-inner { padding-top: var(--e2); padding-bottom: var(--e2); min-height: 3.5rem; }
+  .nav-liens {
+    position: static; display: flex; gap: var(--e1); margin-left: auto; padding: 0;
+    background: none; box-shadow: none;
+  }
+  .nav-liens a, .nav-liens a.nav-grand {
+    display: inline-flex; flex-direction: row; min-height: var(--cible); padding: 0 var(--e3);
+    font-size: .95rem; line-height: inherit; border-radius: var(--r-s);
+  }
+  .nav-liens a:focus-visible { outline-offset: 2px; }
+  .nav-liens a:hover, .nav-liens a:active { background: var(--surface); color: var(--encre); }
+  .nav-liens a[aria-current] { color: var(--accent-fonce); background: var(--accent-clair); }
+  .nav-liens a[aria-current]::before { content: none; }
+  .nav-ico { display: none; }
+
+  /* Page de leçon : sommaire du module en colonne à gauche, toujours déplié */
+  .page { grid-template-columns: 240px minmax(0, 1fr); gap: var(--e7); padding-top: var(--e6); }
+  .sommaire {
+    position: sticky; top: 4.5rem; align-self: start;
+    max-height: calc(100vh - 5.5rem); overflow: auto; padding-bottom: var(--e4);
+  }
+  .sommaire-repli { background: none; border: 0; border-radius: 0; }
+  .sommaire-repli > summary { display: none; }
+  .sommaire-repli > nav { padding: 0; }
+  .sommaire ol { border-left: 2px solid var(--trait); }
+  .sommaire ol a {
+    display: block; min-height: 0; padding: .45rem var(--e3) .45rem var(--e4); margin-left: -2px;
+    border-left: 2px solid transparent;
+  }
+  .sommaire ol a:hover { background: rgba(255,255,255,.6); }
+  .sommaire li.actif a { border-left-color: var(--accent); }
+  .sommaire li.actif a::before { content: none; }
+  .sommaire li.fini a::after { content: " ✓"; }
+  .pref { margin: var(--e4) 0 0; padding: 0; }
+  .pref input { width: 1.15rem; height: 1.15rem; }
+
+  /* Bouton « Continuer » : même rôle, proportions d'un écran large */
+  .bouton.continuer { min-height: 3.25rem; font-size: 1rem; border-radius: var(--r-s); box-shadow: none; }
+
+  /* Souris : contrôles un peu plus compacts qu'au doigt */
+  .quiz .opt { min-height: var(--cible); padding: .55rem .9rem; }
+  .predire-zone { font-size: .95rem; }
+  .trous-code { line-height: 2.1; }
+  input.trou { font-size: .92rem; min-height: 1.9rem; }
+  ol.lecons a { min-height: var(--cible); }
+  .lex-filtre { min-height: var(--cible); }
+  .revoir-liste a { display: inline; padding: 0; }
+  .fiche-lecon h2 { margin: var(--e4) 0 var(--e2); }
+  .fiche-lecon h2 a { display: inline; padding: 0; }
+  details.module .fiche-lien { padding-top: 0; }
+
+  /* Accueil : texte et illustration côte à côte */
+  .hero { padding-top: var(--e7); }
+  .hero-grid { grid-template-columns: 1.05fr .95fr; }
+}
+
+@media (min-width: 960px) and (pointer: fine) {
+  .bouton.petit { min-height: 2.5rem; }
+}

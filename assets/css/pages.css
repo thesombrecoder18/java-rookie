@@ -1,0 +1,298 @@
+/* =========================================================================
+   Java Rookie — pages (styles de base = téléphone)
+     1. Navigation : logo en haut, barre d'onglets en bas
+     2. Pied de page
+     3. Page de leçon : mise en page, sommaire du module, étapes, fin de leçon
+     4. Accueil : présentation, parcours des modules
+     5. Lexique, fiche de module
+     6. Impression
+   Les variantes pour tablette et ordinateur sont dans grand-ecran.css.
+   ========================================================================= */
+
+/* ---------- 1. Navigation ----------
+   BALISAGE À RECOPIER TEL QUEL DANS CHAQUE PAGE (juste après le lien « Aller au contenu ») :
+
+   <header class="nav">
+     <div class="nav-inner">
+       <a class="marque" href="index.html"><img class="marque-logo" src="assets/logo.svg" alt="" width="30" height="30">Java <span class="pas">Rookie</span></a>
+       <nav class="nav-liens" aria-label="Navigation principale">
+         <a href="index.html"><svg class="nav-ico" …>…</svg>Parcours</a>
+         <a href="khint.html"><svg class="nav-ico" …>…</svg>Khint</a>
+         <a href="lexique.html"><svg class="nav-ico" …>…</svg>Lexique</a>
+         <a class="nav-grand" href="index.html#le-cours">Le cours</a>
+       </nav>
+     </div>
+   </header>
+
+   (Les trois <svg> complets sont dans index.html : les copier sans les modifier.)
+
+   - UN SEUL <nav> pour les deux présentations : sur téléphone et tablette, .nav-liens est une barre
+     d'onglets fixée en bas (zone du pouce) ; à partir de 960 px, ce sont les liens en haut à droite.
+   - Seule différence entre les pages : l'attribut aria-current sur l'onglet actif.
+       aria-current="page"  sur la page elle-même (index, khint, lexique) ;
+       aria-current="true"  sur « Parcours » pour une page qui en dépend (leçon, fiche de module).
+   - .nav-grand = lien réservé à l'ordinateur (pas d'icône, masqué dans la barre d'onglets).
+   - .nav-ico = icône 24 px, décorative (aria-hidden="true"), masquée sur ordinateur.
+   - Pas de bouton « Menu », pas de JavaScript.
+   - Ne mets ni transform, ni filter, ni backdrop-filter sur .nav en dessous de 960 px :
+     la barre d'onglets (position: fixed) se fixerait à l'en-tête au lieu de l'écran.
+   - La place de la barre est réservée par le padding-bottom de <body> (jeton --onglets, base.css).
+   - Dans la balise <meta name="viewport">, garder viewport-fit=cover (encoche et barre de gestes).
+   ------------------------------------------------------------------------ */
+.nav { background: var(--fond); border-bottom: 1px solid var(--trait); }
+.nav-inner {
+  max-width: 1180px; margin: 0 auto; min-height: 3.25rem;
+  padding: var(--e1) max(var(--gouttiere), env(safe-area-inset-right, 0px)) var(--e1) max(var(--gouttiere), env(safe-area-inset-left, 0px));
+  display: flex; align-items: center; gap: var(--e4);
+}
+.marque {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: var(--cible);
+  font-family: var(--serif); font-weight: 800; font-size: 1.15rem;
+  color: var(--encre); text-decoration: none; letter-spacing: -.01em;
+}
+.marque .pas { color: var(--accent); }
+.marque-logo { width: 1.9rem; height: 1.9rem; flex: none; margin-right: .15rem; }
+
+/* Barre d'onglets du bas */
+.nav-liens {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr);
+  padding: 0 env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  background: var(--surface);
+  box-shadow: 0 -1px 0 var(--trait), 0 -4px 14px rgba(19,33,43,.06);   /* trait du haut en ombre : la hauteur reste exactement --onglets */
+}
+.nav-liens a {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem;
+  min-height: var(--onglets); padding: .3rem var(--e1);
+  color: var(--encre-doux); text-decoration: none; font-size: .8125rem; font-weight: 500; line-height: 1.2;
+  touch-action: manipulation;
+}
+.nav-liens a:focus-visible { outline-offset: -4px; }
+.nav-liens a:active { background: var(--surface-2); }
+/* Onglet actif : couleur + graisse + trait au-dessus (jamais la couleur seule) */
+.nav-liens a[aria-current] { color: var(--accent-fonce); font-weight: 600; }
+.nav-liens a[aria-current]::before {
+  content: ""; position: absolute; top: 0; left: 22%; right: 22%; height: 3px;
+  background: var(--accent); border-radius: 0 0 3px 3px;
+}
+.nav-ico { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.nav-liens a.nav-grand { display: none; }
+
+/* ---------- 2. Pied de page ---------- */
+.pied { border-top: 1px solid var(--trait); background: var(--surface); margin-top: var(--e7); }
+.pied-inner {
+  max-width: 1180px; margin: 0 auto; padding: var(--e5) var(--gouttiere);
+  display: flex; flex-wrap: wrap; gap: var(--e4) var(--e5); justify-content: space-between;
+  font-size: .9rem; color: var(--encre-doux);
+}
+.pied a { color: var(--accent-fonce); }
+
+/* ---------- 3. Page de leçon ---------- */
+/* Une colonne : le sommaire du module (replié) puis la leçon */
+.page {
+  max-width: 1180px; margin: 0 auto;
+  padding: var(--e4) max(var(--gouttiere), env(safe-area-inset-right, 0px)) var(--e7) max(var(--gouttiere), env(safe-area-inset-left, 0px));
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e5);
+}
+
+/* Sommaire du module : une boîte repliable (dépliée et en colonne à gauche sur ordinateur) */
+.sommaire { font-size: .93rem; }
+.sommaire-repli { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-m); }
+.sommaire-repli > summary {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e3);
+  min-height: var(--cible); padding: var(--e2) var(--e4); cursor: pointer; list-style: none;
+  font-weight: 600; font-size: .95rem; color: var(--encre);
+}
+.sommaire-repli > summary::after {
+  content: ""; width: .5rem; height: .5rem; flex: none; margin-right: .2rem;
+  border-right: 2px solid var(--encre-doux); border-bottom: 2px solid var(--encre-doux);
+  transform: rotate(45deg) translateY(-2px); transition: transform .15s ease-out;
+}
+.sommaire-repli[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+.sommaire-repli[open] > summary { border-bottom: 1px solid var(--trait); }
+.sommaire-repli > nav { padding: var(--e3) var(--e4) 0; }
+.sommaire .titre { font-family: var(--sans); font-weight: 600; font-size: .8rem; color: var(--encre-doux); margin: 0 0 var(--e1); }
+.sommaire .titre a { color: var(--encre-doux); }
+.sommaire .mod-titre { font-family: var(--serif); font-weight: 700; font-size: 1rem; line-height: 1.3; margin: 0 0 var(--e3); }
+.sommaire ol { list-style: none; padding: 0; margin: 0; }
+.sommaire li { margin: 0; }
+.sommaire ol a {
+  display: flex; align-items: center; gap: .35rem; min-height: var(--cible); padding: .3rem 0;
+  color: var(--encre-doux); text-decoration: none; line-height: 1.4;
+}
+.sommaire ol a:hover { color: var(--encre); }
+.sommaire li.actif a { color: var(--accent-fonce); font-weight: 600; }
+.sommaire li.actif a::before { content: "▸"; color: var(--accent); }
+.sommaire li.fini a::after { content: "✓"; color: var(--vert); }
+.sommaire .fiche-lien { margin: var(--e3) 0 0; font-size: .88rem; }
+.pref {
+  display: flex; gap: var(--e2); align-items: center; margin: var(--e2) 0; padding: 0 var(--e4);
+  min-height: var(--cible); font-size: .88rem; line-height: 1.35; color: var(--encre-doux); cursor: pointer;
+}
+.pref input { width: 1.25rem; height: 1.25rem; flex: none; accent-color: var(--accent); margin: 0; }
+
+/* En-tête de la leçon */
+.lecon { min-width: 0; max-width: 42rem; }
+.lecon h1 { margin: var(--e1) 0 var(--e3); font-size: clamp(1.75rem, 4.4vw, 2.4rem); }
+.lecon-meta { font-size: .85rem; color: var(--encre-doux); margin: 0; }
+.objectif { font-size: 1.1rem; color: var(--encre-doux); margin-bottom: var(--e5); }
+.objectif .k { display: block; font-weight: 600; font-size: .8rem; color: var(--encre-doux); text-transform: uppercase; letter-spacing: .04em; }
+
+.barre-lecon { height: 6px; background: var(--trait); border-radius: 99px; overflow: hidden; margin: var(--e5) 0 var(--e2); }
+.barre-rempli { display: block; height: 100%; width: 0; background: var(--accent); border-radius: 99px; transition: width .3s ease-out; }
+.reprise { font-size: .92rem; color: var(--encre-doux); margin: var(--e2) 0 0; }
+.reprise:empty { margin: 0; }
+
+/* Étapes : un rythme vertical unique entre les blocs */
+.etape { margin-top: var(--e7); scroll-margin-top: var(--decalage); }
+.etape:first-of-type { margin-top: var(--e6); }
+.etape > h2 {
+  display: flex; align-items: center; gap: var(--e3); margin: 0 0 var(--e5);
+  font-size: clamp(1.3rem, 3vw, 1.6rem); outline: none;
+}
+.etape-n {
+  flex: none; width: 2rem; height: 2rem; border-radius: 50%;
+  background: var(--accent); color: #fff;
+  display: grid; place-items: center; font: 700 .92rem var(--sans);
+}
+/* (sélecteurs renforcés pour primer sur les marges propres à chaque composant) */
+.lecon .etape > *:not(h2), .lecon .zone-test > *, .lecon .depliable-corps > * { margin-top: 0; margin-bottom: 0; }
+.lecon .etape > * + *:not(h2), .lecon .zone-test > * + *, .lecon .depliable-corps > * + * { margin-top: var(--bloc); }
+.texte p { margin: 0; }
+.texte + .texte { margin-top: var(--e3) !important; }
+
+/* Bouton « Continuer » : la seule grande action de la page, toute la largeur, facile au pouce */
+.bouton.continuer {
+  display: flex; width: 100%; margin: var(--e6) 0 0 !important;
+  min-height: 3.5rem; padding: .8rem 1.2rem; font-size: 1.0625rem; border-radius: var(--r-m);
+  box-shadow: var(--ombre);
+}
+
+/* Fin de leçon */
+.fin-lecon { margin-top: var(--e7); padding-top: var(--e6); border-top: 1px solid var(--trait); }
+.retenir-fin { padding: var(--e4) var(--e4) var(--e5); background: var(--accent-clair); border-radius: var(--r-l); }
+.retenir-fin h2 { margin: 0 0 var(--e2); font-size: 1.3rem; }
+.retenir-fin ul { margin: 0; padding-left: 1.2rem; }
+.retenir-fin li { margin: var(--e2) 0 0; }
+.fin-lecon > h2 { margin: var(--e7) 0 var(--e1); font-size: 1.4rem; }
+.fin-lecon > h2 + .mut { margin-bottom: var(--e4); }
+.zone-test { display: grid; }
+
+.valider { margin: var(--e6) 0 0; text-align: center; }
+.valider .bouton { width: 100%; min-height: 3.25rem; }
+.valider .bouton:disabled { background: var(--vert-clair); border-color: var(--vert-trait); color: var(--vert); cursor: default; }
+.valider-etat { color: var(--encre-doux); max-width: 34rem; margin: var(--e3) auto var(--e1); }
+.valider-etat:empty { margin: 0 auto; }
+
+/* Leçon précédente / suivante : sur téléphone, l'action suivante d'abord */
+.nav-chap { display: flex; flex-wrap: wrap; gap: var(--e3); margin-top: var(--e6); }
+.nav-chap a {
+  flex: 1 1 14rem; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: .1rem;
+  min-height: 4rem; padding: .75rem 1.1rem; text-decoration: none; color: var(--encre); text-align: left;
+  background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-m);
+  transition: border-color .15s ease-out;
+}
+.nav-chap a:hover { border-color: var(--accent); }
+.nav-chap .dir { font-size: .82rem; color: var(--encre-doux); }
+.nav-chap .titre { font-family: var(--serif); font-weight: 700; line-height: 1.3; text-wrap: balance; }
+.nav-chap .suiv { order: -1; border-color: var(--accent); }
+.nav-chap .suiv .dir { color: var(--accent-fonce); font-weight: 600; }
+
+/* ---------- 4. Accueil ---------- */
+.hero { background: var(--surface); border-bottom: 1px solid var(--trait); padding: var(--e5) 0 var(--e6); }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e6) var(--e7); align-items: center; }
+.hero .tag { margin-bottom: var(--e3); }
+.hero h1 { margin: 0 0 var(--e4); }
+.hero .accroche { font-size: 1.1rem; color: var(--encre-doux); max-width: 42ch; }
+.hero .cta-row { display: flex; gap: var(--e3); flex-wrap: wrap; margin-top: var(--e5); }
+.hero .cta-row .bouton { flex: 1 1 100%; min-height: 3.25rem; }   /* boutons empilés, pleine largeur */
+.hero-illus { display: grid; gap: var(--e3); background: var(--surface-2); }
+.hero-illus figcaption { margin-top: 0; }
+.progres-global { margin-top: var(--e5); max-width: 26rem; }
+.progres-global .barre-lecon { margin: 0 0 var(--e1); }
+#progres-global p { margin: 0; font-size: .9rem; color: var(--encre-doux); }
+
+.accueil { padding-bottom: var(--e6); }
+.accueil > p, .accueil > h2 { max-width: var(--lisible); }
+/* Cartes d'information : .grille > .info-carte (titre dans .t). Une colonne, puis autant que la place le permet. */
+.grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--e3); margin: var(--e4) 0; }
+.info-carte { padding: var(--pad); background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-m); }
+.info-carte .t { font-family: var(--serif); font-weight: 700; font-size: 1rem; color: var(--encre); margin-bottom: var(--e1); }
+.info-carte p { margin: 0; font-size: .95rem; color: var(--encre-doux); }
+
+.a-revoir { margin-top: var(--e6); padding: var(--e1) var(--e4) var(--e4); background: var(--ambre-clair); border: 1px solid var(--ambre-trait); border-radius: var(--r-m); }
+.a-revoir h2 { margin-top: var(--e4); font-size: 1.3rem; }
+.revoir-liste { margin: 0; }
+.revoir-liste a { display: inline-block; padding: .45rem 0; }
+
+/* Parcours : une colonne lisible, les modules fermés restent compacts */
+.parcours-liste { display: grid; gap: var(--e2); margin: var(--e4) 0 var(--e6); max-width: 54rem; }
+details.module { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-m); scroll-margin-top: calc(var(--decalage) + .5rem); }
+details.module.encours { border-color: var(--accent); box-shadow: var(--ombre); }
+/* Sur téléphone : numéro, titre + résumé, chevron ; l'avancement passe sous le résumé */
+details.module > summary {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: .2rem var(--e3); align-items: start;
+  padding: .8rem .9rem; cursor: pointer; list-style: none; border-radius: var(--r-m);
+}
+details.module > summary:hover { background: var(--surface-2); }
+details.module[open] > summary { border-bottom: 1px solid var(--trait); border-radius: var(--r-m) var(--r-m) 0 0; }
+details.module > summary::after {
+  content: ""; width: .5rem; height: .5rem; margin: 0 .25rem; grid-column: 3; grid-row: 1; align-self: center;
+  border-right: 2px solid var(--encre-doux); border-bottom: 2px solid var(--encre-doux);
+  transform: rotate(45deg) translateY(-2px); transition: transform .15s ease-out;
+}
+details.module[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+.mod-num {
+  display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: var(--r-s);
+  font: 600 .95rem var(--mono); color: var(--accent-fonce); background: var(--accent-clair);
+}
+details.module.fini .mod-num { background: var(--vert-clair); color: var(--vert); }
+.mod-txt { display: grid; gap: .1rem; }
+.mod-titre { font-family: var(--serif); font-weight: 700; font-size: 1.06rem; line-height: 1.3; text-wrap: balance; }
+.mod-resume { font-size: .9rem; color: var(--encre-doux); line-height: 1.45; }
+.mod-etat {
+  grid-column: 2; grid-row: 2; display: block; text-align: left;
+  font-size: .8rem; font-weight: 600; color: var(--encre-doux); font-variant-numeric: tabular-nums;
+}
+.mod-etat small { font-weight: 400; font-size: .8rem; }
+.mod-etat small::before { content: " · "; }
+details.module.encours .mod-etat { color: var(--accent-fonce); }
+details.module.fini .mod-etat { color: var(--vert); }
+
+ol.lecons { list-style: none; margin: 0; padding: var(--e1) var(--e2); display: grid; gap: .15rem; max-width: none; }
+ol.lecons li { margin: 0; }
+ol.lecons a {
+  display: grid; grid-template-columns: auto 1fr auto; gap: var(--e3); align-items: center;
+  min-height: 3rem; padding: .4rem .6rem; border-radius: var(--r-s); text-decoration: none; color: var(--encre); line-height: 1.4;
+}
+ol.lecons a:hover { background: var(--surface-2); }
+.pastille {
+  display: grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%;
+  border: 1.5px solid var(--trait-ui); font: .78rem var(--mono); color: var(--encre-doux);
+}
+ol.lecons li.fini .pastille { background: var(--vert); border-color: var(--vert); color: #fff; }
+ol.lecons li.prochaine a { background: var(--accent-clair); font-weight: 600; }
+ol.lecons li.prochaine .pastille { border-color: var(--accent); color: var(--accent-fonce); }
+.l-duree { font-size: .8rem; color: var(--encre-doux); font-variant-numeric: tabular-nums; }
+details.module .fiche-lien { margin: 0; padding: var(--e1) var(--e4) var(--e4) 1.35rem; font-size: .88rem; }
+
+/* ---------- 5. Lexique, fiche de module ---------- */
+.lex { display: grid; gap: var(--e3); margin: var(--e5) 0; }
+.lex-filtre { max-width: 28rem; min-height: 3rem; }
+.lex-lettre { margin: var(--e5) 0 0; font-size: 1.3rem; color: var(--accent-fonce); }
+.lex-item { padding: var(--pad); background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-m); scroll-margin-top: calc(var(--decalage) + .5rem); }
+.lex-item .terme { font-family: var(--serif); font-weight: 700; font-size: 1.12rem; margin: 0 0 var(--e1); }
+.lex-item p { margin: 0; }
+.lex-lien { margin-top: var(--e2) !important; font-size: .9rem; }
+
+.fiche-lien { font-size: .88rem; margin: var(--e3) 0 0; }
+.fiche-lecon { border-bottom: 1px solid var(--trait); padding: var(--e2) 0 var(--e4); }
+.fiche-lecon h2 { font-size: 1.1rem; margin: var(--e2) 0 0; }
+.fiche-lecon h2 a { text-decoration: none; color: var(--encre); display: inline-block; padding: .75rem 0; }
+.fiche-actions { margin: var(--e6) 0 var(--e4); }
+
+/* ---------- 6. Impression ---------- */
+@media print {
+  .nav, .pied, .no-print, .skip { display: none !important; }
+  body { background: #fff; padding-bottom: 0; }
+}

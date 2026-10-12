@@ -1,0 +1,222 @@
+/* =========================================================================
+   Java Rookie — styles, MOBILE FIRST
+   Règle : la pédagogie passe avant la décoration.
+
+   Quatre fichiers, à charger dans cet ordre dans chaque page :
+     base.css         jetons, reset, typographie, utilitaires, boutons, champs
+     composants.css   code, encadrés, illustrations, exercices, trace…
+     pages.css        navigation, accueil, leçon, lexique, fiche, impression
+     grand-ecran.css  TOUTES les requêtes min-width (640 px puis 960 px)
+
+   Les styles de base sont ceux d'un téléphone de 360 à 390 px tenu à une main.
+   On n'écrit pas de requête max-width : une amélioration pour grand écran
+   s'ajoute dans grand-ecran.css.
+
+   Système de couleurs (4 teintes, chacune avec UN sens) :
+     bleu  = action, lien, interaction ("à toi")
+     vert  = juste / réussi
+     rouge = faux / erreur / piège
+     ambre = aide et mémoire (Explique-moi, phrase-clé, boîte qui vient de changer)
+   Le reste est neutre (encre + gris).
+   ========================================================================= */
+
+/* ---------- 1. Jetons ---------- */
+:root {
+  /* neutres */
+  --fond: #E9EEF1;          /* fond de page */
+  --surface: #FFFFFF;       /* cartes, blocs interactifs */
+  --surface-2: #F2F5F7;     /* encadrés neutres */
+  --encre: #13212B;         /* texte principal (14:1 sur --fond) */
+  --encre-doux: #44545F;    /* texte secondaire (6.7:1 sur --fond) */
+  --trait: #D5DDE2;         /* séparateurs décoratifs */
+  --trait-ui: #73838E;      /* bord des champs et options (>= 3:1) */
+
+  /* bleu : action */
+  --accent: #1D5E86;
+  --accent-fonce: #123F5C;
+  --accent-clair: #E3EEF5;
+
+  /* vert : juste */
+  --vert: #1F6B45;
+  --vert-trait: #2E8A5A;
+  --vert-clair: #E3F2E9;
+
+  /* rouge : faux, piège */
+  --rouge: #A3341E;
+  --rouge-clair: #F9E5DF;
+
+  /* ambre : aide, mémoire */
+  --ambre: #C0700F;
+  --ambre-fonce: #80500A;
+  --ambre-clair: #FBF0DA;
+  --ambre-trait: #E8C98F;
+
+  /* surfaces sombres (code) */
+  --ardoise: #14222C;
+  --ardoise-2: #1D303D;
+  --console: #0D1418;
+  --sur-sombre: #E3ECF2;
+  --sur-sombre-doux: #93A9B8;
+  --vert-vif: #4FC08D;
+  --rouge-vif: #F08A74;
+
+  /* focus clavier */
+  --focus: var(--accent);
+  --focus-sombre: #F3C26B;
+
+  /* espacements (échelle unique) */
+  --e1: .25rem;
+  --e2: .5rem;
+  --e3: .75rem;
+  --e4: 1rem;
+  --e5: 1.5rem;
+  --e6: 2rem;
+  --e7: 3rem;
+  --bloc: 1.25rem;          /* écart entre deux blocs d'une leçon */
+
+  /* jetons qui changent avec la largeur (voir grand-ecran.css) */
+  --gouttiere: 1rem;        /* marge gauche et droite de la page */
+  --pad: 1rem;              /* marge intérieure des cartes */
+  --pad-code: .85rem 1rem;  /* marge intérieure des blocs de code */
+  --section: 2.25rem;       /* espace au-dessus d'un grand titre */
+  --onglets: 3.5rem;        /* hauteur de la barre d'onglets du bas (0 sur ordinateur) */
+  --decalage: 1rem;         /* marge de défilement vers une ancre (barre du haut collante sur ordinateur) */
+
+  --r-s: 6px;
+  --r-m: 10px;
+  --r-l: 14px;
+
+  --ombre: 0 1px 2px rgba(19,33,43,.05), 0 4px 14px rgba(19,33,43,.05);
+
+  --cible: 2.75rem;         /* 44 px : zone tactile minimale */
+
+  --serif: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
+  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+
+  --lisible: 66ch;
+}
+
+/* ---------- 2. Base et accessibilité ---------- */
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: var(--decalage); -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+
+body {
+  margin: 0;
+  /* la barre d'onglets fixe ne doit rien masquer en bas de page */
+  padding-bottom: calc(var(--onglets) + env(safe-area-inset-bottom, 0px));
+  font-family: var(--sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--encre);
+  background: var(--fond);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: rgba(29,94,134,.14);
+}
+
+h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.15; color: var(--encre); font-weight: 700; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.45rem, 3.2vw, 2rem); letter-spacing: -.01em; margin: var(--section) 0 var(--e4); }
+h3 { font-size: clamp(1.15rem, 2.4vw, 1.4rem); margin: var(--e6) 0 var(--e3); }
+h4 { font-size: 1.06rem; margin: var(--e5) 0 var(--e2); }
+
+p { margin: 0 0 var(--e4); max-width: var(--lisible); text-wrap: pretty; }
+ul, ol { max-width: var(--lisible); padding-left: 1.3rem; }
+li { margin: var(--e1) 0; }
+li::marker { color: var(--accent); }
+
+a { color: var(--accent-fonce); text-decoration-color: rgba(29,94,134,.45); text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+
+strong { font-weight: 650; }
+
+/* code en ligne dans le texte (hors blocs sombres) */
+:not(pre) > code:not(.java) {
+  font-family: var(--mono); font-size: .9em; color: var(--encre);
+  background: #E3E9ED; border-radius: 4px; padding: .08em .35em;
+  overflow-wrap: anywhere;
+}
+.encadre :not(pre) > code:not(.java),
+details.simple :not(pre) > code:not(.java) { background: rgba(19,33,43,.07); }
+
+/* focus clavier : toujours visible, contrasté (>= 3:1) */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 3px; }
+figure.code :focus-visible, .trace :focus-visible, .ordre-ligne :focus-visible,
+.trous-code :focus-visible { outline-color: var(--focus-sombre); }
+
+/* ---------- 3. Utilitaires ---------- */
+.skip {
+  position: absolute; left: -999px; top: 0; z-index: 100;
+  background: var(--encre); color: #fff; padding: var(--e3) var(--e4);
+  border-radius: 0 0 var(--r-s) 0;
+}
+.skip:focus { left: 0; }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Conteneurs de page. .wrap = pleine largeur (1180 px au plus) ; .wrap.etroit = page de lecture (860 px au plus). */
+.wrap {
+  max-width: 1180px; margin: 0 auto;
+  padding: 0 max(var(--gouttiere), env(safe-area-inset-right, 0px)) 0 max(var(--gouttiere), env(safe-area-inset-left, 0px));
+}
+.wrap.etroit { max-width: 860px; padding-top: var(--e5); padding-bottom: var(--e7); }
+
+.mut { color: var(--encre-doux); }
+.centre { text-align: center; }
+.tag {
+  display: inline-block; background: var(--accent-clair); color: var(--accent-fonce);
+  border-radius: 999px; padding: .1rem .6rem; font-size: .78rem; font-weight: 600; line-height: 1.6;
+}
+hr.sep { border: none; border-top: 1px solid var(--trait); margin: var(--e7) 0; }
+.attention-dev { color: var(--rouge); font-family: var(--mono); }
+
+/* Fil d'Ariane */
+.fil { font-size: .9rem; color: var(--encre-doux); margin: 0 0 var(--e2); }
+.fil a { color: var(--encre-doux); }
+
+/* Petits liens isolés : la zone tactile est agrandie à 44 px sans changer la mise en page */
+.fil a, .fiche-lien a, .lex-lien a, .reprise a, .lien-bouton, .sommaire .titre a { position: relative; }
+.fil a::after, .fiche-lien a::after, .lex-lien a::after, .reprise a::after, .lien-bouton::after, .sommaire .titre a::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 50%; height: var(--cible); transform: translateY(-50%);
+}
+
+/* ---------- 4. Boutons et champs ---------- */
+.bouton {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--e2);
+  min-height: var(--cible); padding: .55rem 1.15rem;
+  background: var(--accent); color: #fff; border: 1.5px solid var(--accent); border-radius: var(--r-s);
+  font: 600 1rem/1.3 var(--sans); text-decoration: none; text-align: center; cursor: pointer;
+  touch-action: manipulation;
+  transition-property: background-color, border-color, transform; transition-duration: .15s; transition-timing-function: ease-out;
+}
+.bouton:hover { background: var(--accent-fonce); border-color: var(--accent-fonce); }
+.bouton:active:not(:disabled) { transform: scale(.98); }
+.bouton.fantome { background: var(--surface); color: var(--accent-fonce); border-color: var(--trait-ui); }
+.bouton.fantome:hover { background: var(--accent-clair); border-color: var(--accent); }
+.bouton.petit { padding: .4rem .95rem; font-size: .93rem; }   /* reste à 44 px de haut au doigt */
+
+.lien-bouton {
+  background: none; border: none; padding: .2rem 0; font: inherit; font-size: .9rem;
+  color: var(--accent-fonce); text-decoration: underline; text-underline-offset: 3px; cursor: pointer;
+}
+
+/* Champs de saisie : 16 px au moins, sinon iOS zoome sur le champ quand on le touche */
+.predire-zone, .lex-filtre {
+  width: 100%; padding: .6rem .8rem; min-height: var(--cible);
+  border: 1.5px solid var(--trait-ui); border-radius: var(--r-s);
+  background: var(--surface); color: var(--encre);
+}
+.predire-zone { font: 1rem/1.5 var(--mono); resize: vertical; }
+.lex-filtre { font: 1rem var(--sans); }
+.predire-zone:focus-visible, .lex-filtre:focus-visible { border-color: var(--accent); outline-offset: 1px; }
+.predire-lbl { display: block; font-size: .88rem; color: var(--encre-doux); margin: var(--e3) 0 var(--e1); }
+.predire-actions { display: flex; gap: var(--e2); margin-top: var(--e3); flex-wrap: wrap; align-items: center; }
+.raccourci { display: none; font-size: .8rem; color: var(--encre-doux); }   /* raccourci clavier : affiché sur ordinateur */

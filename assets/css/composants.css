@@ -1,0 +1,346 @@
+/* =========================================================================
+   Java Rookie — composants d'une leçon (styles de base = téléphone)
+     1. Code, console, coloration
+     2. Encadrés, phrase-clé, illustrations, cellules mémoire
+     3. Dépliables de lecture
+     4. Blocs interactifs : quiz, prédire, trous, ordre, exo
+     5. Trace, versions, comparaison, erreur, facultatif, cadre
+     6. Kit d'illustrations (UML, pile/tas, tableaux)
+     7. Garde-fous : rien n'élargit la page
+   Les variantes pour tablette et ordinateur sont dans grand-ecran.css.
+   ========================================================================= */
+
+/* ---------- 1. Code, console, coloration ---------- */
+/* Le code défile DANS sa boîte, jamais la page (overscroll : pas de « retour arrière » par accident). */
+figure.code { margin: 0; border-radius: var(--r-m); overflow: hidden; background: var(--ardoise); }
+figure.code pre, .trous-code {
+  margin: 0; padding: var(--pad-code); overflow-x: auto; overscroll-behavior-x: contain;
+  font-family: var(--mono); font-size: .92rem; line-height: 1.65; color: var(--sur-sombre); tab-size: 4;
+}
+figure.code .ln { display: block; white-space: pre; padding: 0 .4rem; margin: 0 -.4rem; border-left: 2px solid transparent; }
+figure.code .ln.actif { background: rgba(192,112,15,.22); border-left-color: var(--ambre); }
+figure.code.faux { box-shadow: inset 0 0 0 2px var(--rouge-vif); }
+figure.code.juste { box-shadow: inset 0 0 0 2px var(--vert-vif); }
+
+.code-barre {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e2);
+  padding: .4rem .5rem 0 1rem;
+}
+.code-titre { font-family: var(--sans); font-size: .8rem; color: var(--sur-sombre-doux); }
+.code-copier {
+  position: relative; min-height: 2rem; padding: .2rem .75rem;
+  font: 600 .78rem var(--sans); color: #D6E4EE; white-space: nowrap; cursor: pointer;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+  transition: background-color .15s ease-out;
+}
+.code-copier::after { content: ""; position: absolute; inset: -.45rem -.25rem; }  /* zone tactile 44 px */
+.code-copier:hover { background: rgba(255,255,255,.15); }
+
+/* Ce qui s'affiche : accolé au code qui le produit */
+.console {
+  margin: 0; padding: .55rem 1rem .7rem; border-radius: var(--r-m);
+  background: var(--console); color: #D6E2EA; font: .9rem/1.6 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
+  border-left: 3px solid var(--ambre);
+}
+.console::before {
+  content: attr(data-etiquette); display: block; margin-bottom: .15rem;
+  font: 500 .74rem var(--sans); color: var(--sur-sombre-doux);
+}
+.console.rouge { border-left-color: var(--rouge-vif); color: #FFCFC4; }
+/* Entrée clavier simulée (champ `entree` d'un bloc code) */
+.console.entree { border-left-color: var(--accent); color: #CFE6F7; margin-bottom: .35rem; }
+figure.code:has(+ .console) { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+figure.code + .console { border-top-left-radius: 0; border-top-right-radius: 0; border-top: 1px solid rgba(255,255,255,.08); }
+
+/* coloration Java (sur fond sombre, toutes >= 6:1) */
+.java .kw { color: #8CC8F0; font-weight: 600; }
+.java .ty { color: #9FE0C4; }
+.java .fn { color: #E7B75A; }
+.java .st { color: #F0A9C4; }
+.java .num { color: #C9D98F; }
+.java .cm { color: var(--sur-sombre-doux); font-style: italic; }
+
+.exemple-code { display: grid; gap: 0; }
+.exemple-code > details.decompo { margin-top: var(--e2); }
+
+/* ---------- 2. Encadrés : même forme, la teinte porte le sens ---------- */
+.encadre { border-radius: var(--r-m); padding: var(--pad); background: var(--surface-2); }
+.encadre .k {
+  display: block; margin-bottom: var(--e1);
+  font: 700 .8rem var(--sans); text-transform: uppercase; letter-spacing: .04em; color: var(--encre-doux);
+}
+.encadre p { margin-bottom: var(--e2); }
+.encadre p:last-child, .encadre ul:last-child { margin-bottom: 0; }
+
+.pourquoi { background: var(--surface); border: 1px solid var(--trait); }
+.pourquoi p { font-size: 1.06rem; }
+.def .source { font-size: .82rem; color: var(--encre-doux); font-style: italic; }
+.piege { background: var(--rouge-clair); }
+.piege .k { color: var(--rouge); }
+.piege .k::before { content: "⚠ "; }
+.objectifs ul { margin: var(--e1) 0 0; }
+
+.ecart .dit, .ecart .vrai { display: block; font-weight: 600; font-size: .82rem; margin-top: var(--e3); }
+.ecart .dit { color: var(--encre-doux); }
+.ecart .vrai { color: var(--accent-fonce); }
+.ecart .dit + p { color: var(--encre-doux); }
+
+.cle {
+  font-family: var(--serif); font-weight: 700; font-size: 1.15rem; line-height: 1.4;
+  border-left: 3px solid var(--ambre); padding: .15rem 0 .15rem var(--e4); text-wrap: balance;
+}
+
+/* Illustrations. Les dessins ASCII (≤ 46 colonnes) tiennent sans ascenseur sur un téléphone de 360 px. */
+figure.illus {
+  margin: 0; padding: .8rem .7rem;
+  background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-m);
+}
+figure.illus figcaption { font-size: .9rem; color: var(--encre-doux); margin-top: var(--e3); text-wrap: pretty; }
+pre.ascii { margin: 0; font: clamp(.6rem, 2.8vw, .9rem)/1.3 var(--mono); color: var(--encre); overflow-x: auto; }
+
+/* Cellules mémoire (variables dessinées comme des boîtes) */
+.cellules { display: flex; flex-wrap: wrap; gap: var(--e3); align-items: flex-end; }
+.cellule { display: inline-grid; grid-template-rows: auto auto; text-align: center; min-width: 3.2rem; font-family: var(--mono); }
+.cellule .nom { font-size: .78rem; color: var(--encre-doux); margin-bottom: .2rem; }
+.cellule .boite {
+  display: grid; place-items: center; min-height: 2.4rem; min-width: 4rem; padding: .35rem .6rem;
+  border: 1.5px solid var(--trait-ui); border-radius: 5px; background: var(--surface); font-size: 1.05rem;
+}
+.cellule .type { font-size: .74rem; color: var(--encre-doux); margin-top: .2rem; }
+.cellule.maj .boite { border-color: var(--ambre); background: var(--ambre-clair); color: var(--ambre-fonce); font-weight: 600; }
+.cellule.vide .boite { color: #5F6E79; font-style: italic; }
+.cellules .index { align-self: center; color: var(--encre-doux); font: .85rem var(--mono); }
+
+/* ---------- 3. Dépliables de lecture : décortiquer, explique-moi, indice, correction ---------- */
+details.decompo > summary, details.simple > summary, details.indice > summary,
+details.correction > summary, details.depliable > summary {
+  display: flex; align-items: center; gap: var(--e2); min-height: var(--cible);
+  cursor: pointer; list-style: none; font-weight: 600; color: var(--accent-fonce);
+}
+details > summary::-webkit-details-marker { display: none; }
+details.decompo > summary::before, details.indice > summary::before, details.correction > summary::before {
+  content: ""; width: .45rem; height: .45rem; flex: none; margin: 0 .2rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform .15s ease-out;
+}
+details.decompo[open] > summary::before, details.indice[open] > summary::before,
+details.correction[open] > summary::before { transform: rotate(45deg); }
+
+/* Sur téléphone : le morceau de code, puis son explication en dessous */
+details.decompo ol { list-style: none; padding: 0; margin: var(--e1) 0 0; display: grid; gap: var(--e2); max-width: none; }
+details.decompo li {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e1); align-items: baseline; justify-items: start;
+  margin: 0; padding: .55rem .8rem; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-s);
+}
+details.decompo li code {
+  font: .86rem var(--mono); background: var(--ardoise); color: var(--sur-sombre);
+  padding: .15rem .45rem; border-radius: 4px; white-space: pre; overflow-x: auto; max-width: 100%;
+}
+
+/* « Explique-moi simplement » : la teinte ambre = aide */
+details.simple { background: var(--ambre-clair); border: 1px solid var(--ambre-trait); border-radius: var(--r-m); padding: 0 var(--e4); }
+details.simple[open] { padding-bottom: var(--e4); }
+details.simple > summary { color: var(--ambre-fonce); }
+.simple-corps p:last-child { margin-bottom: 0; }
+
+/* ---------- 4. Blocs interactifs : même carte, étiquette « À toi » ---------- */
+.quiz, .predire, .trous, .ordre, .exo {
+  padding: var(--pad); background: var(--surface);
+  border: 1px solid var(--trait); border-radius: var(--r-l); box-shadow: var(--ombre);
+}
+.etape > .quiz::before, .etape > .predire::before, .etape > .trous::before, .etape > .ordre::before {
+  content: "À toi"; content: "À toi" / "";
+  display: block; margin-bottom: var(--e2);
+  font: 700 .78rem var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--accent);
+}
+.exo-tete { display: flex; align-items: flex-start; gap: var(--e2) var(--e3); flex-wrap: wrap; }
+.exo-tete .q, .predire .q { flex: 1; min-width: 12rem; margin: 0 0 var(--e3); font-weight: 650; }
+.badge-rappel {
+  position: relative; display: inline-flex; align-items: center; min-height: 1.6rem; margin-top: .1rem;
+  padding: 0 .6rem; border-radius: 999px; text-decoration: none;
+  font: 700 .74rem var(--sans); color: var(--ambre-fonce); background: var(--ambre-clair); border: 1px solid var(--ambre-trait);
+}
+.badge-rappel::after { content: ""; position: absolute; inset: -.65rem -.2rem; }
+.quiz > figure.code, .predire > figure.code, .trous > figure.code { margin-bottom: var(--e3); }
+/* Au pouce : les boutons d'action d'un exercice prennent toute la largeur disponible */
+.predire-actions > .bouton { flex: 1 1 auto; }
+
+/* Quiz : options = vrais boutons, l'état n'est jamais porté par la couleur seule */
+.quiz .options { display: flex; flex-direction: column; gap: var(--e2); }
+.quiz .opt {
+  display: flex; align-items: center; gap: var(--e2); min-height: 3rem; padding: .6rem .9rem;
+  text-align: left; font: inherit; line-height: 1.45; color: var(--encre); cursor: pointer;
+  background: var(--surface); border: 1.5px solid var(--trait-ui); border-radius: var(--r-s);
+  touch-action: manipulation;
+  transition-property: border-color, background-color; transition-duration: .15s; transition-timing-function: ease-out;
+}
+.quiz .opt:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-clair); }
+.quiz .opt:disabled { cursor: default; }
+.quiz .opt.juste { border-color: var(--vert-trait); background: var(--vert-clair); color: var(--vert); font-weight: 600; }
+.quiz .opt.faux { border-color: var(--rouge); background: var(--rouge-clair); color: var(--rouge); }
+.quiz .opt.juste::before, .quiz .opt.faux::before { flex: none; font-weight: 700; }
+.quiz .opt.juste::before { content: "✓"; content: "✓" / "juste : "; }
+.quiz .opt.faux::before { content: "✗"; content: "✗" / "faux : "; }
+
+.verdict { margin-top: var(--e3); font-size: .97rem; }
+.verdict:empty { margin: 0; }
+.verdict.ok { color: var(--vert); }
+.verdict.non { color: var(--rouge); }
+.verdict.ok strong::before { content: "✓ "; }
+.explication { color: var(--encre-doux); margin: var(--e2) 0 0; }
+.predire-res > .console { margin-top: var(--e2); }
+.predire-res .verdict { margin-bottom: 0; }
+
+/* Code à trous (champs à 16 px : pas de zoom forcé sur iOS) */
+.trous-code { line-height: 2.7; white-space: pre-wrap; }
+input.trou {
+  font: 1rem var(--mono); color: #fff; min-width: 3ch; max-width: 100%; min-height: 2.25rem;
+  padding: .05rem .35rem; margin: 0 .1rem; vertical-align: baseline;
+  background: #22394A; border: 1.5px dashed #8FB1CA; border-radius: 4px;
+}
+input.trou:focus-visible { border-style: solid; border-color: var(--focus-sombre); outline: 2px solid var(--focus-sombre); outline-offset: 1px; }
+input.trou.juste { border: 1.5px solid var(--vert-vif); background: #1E4033; }
+input.trou.faux { border: 1.5px solid var(--rouge-vif); background: #4A2620; text-decoration: underline wavy var(--rouge-vif); }
+
+/* Remettre dans l'ordre */
+.ordre-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .4rem; max-width: none; }
+.ordre-ligne {
+  display: flex; align-items: center; justify-content: space-between; gap: var(--e2); margin: 0; min-width: 0;
+  padding: .3rem .4rem .3rem .9rem; background: var(--ardoise); border-radius: var(--r-s);
+  border-left: 4px solid transparent;
+}
+.ordre-ligne code { flex: 1 1 auto; min-width: 0; font: .9rem var(--mono); color: var(--sur-sombre); white-space: pre; overflow-x: auto; }
+.ordre-ligne.juste { border-left-color: var(--vert-vif); }
+.ordre-ligne.faux { border-left-color: var(--rouge-vif); }
+.ordre-ligne.juste::before, .ordre-ligne.faux::before { flex: none; font-weight: 700; margin-right: -.2rem; }
+.ordre-ligne.juste::before { content: "✓"; content: "✓" / "bien placée : "; color: var(--vert-vif); }
+.ordre-ligne.faux::before { content: "✗"; content: "✗" / "mal placée : "; color: var(--rouge-vif); }
+.ordre-boutons { display: flex; gap: .3rem; flex: none; }
+.ordre-btn {
+  width: var(--cible); height: var(--cible); border-radius: var(--r-s); cursor: pointer; touch-action: manipulation;
+  border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; font-size: 1.05rem;
+}
+.ordre-btn:disabled { opacity: .3; cursor: default; }
+.ordre-btn:not(:disabled):hover { background: rgba(255,255,255,.18); }
+
+/* Mini-exercice */
+.exo > .num {
+  display: block; margin-bottom: var(--e1);
+  font: 700 .78rem var(--sans); text-transform: uppercase; letter-spacing: .05em; color: var(--accent);
+}
+.exo > p { margin-bottom: var(--e3); }
+.exo > figure.code { margin-bottom: var(--e2); }
+.exo details.indice { margin-top: var(--e1); }
+.exo details.indice > p { margin: 0 0 var(--e2); color: var(--encre-doux); }
+.exo .correction { margin-top: var(--e4); border-top: 1px solid var(--trait); padding-top: var(--e1); }
+.exo .corrige { display: grid; gap: 0; padding-top: var(--e1); }
+.exo .corrige > div:not(.exo-bilan) { margin-bottom: var(--e3); }
+.exo-bilan { display: flex; flex-wrap: wrap; gap: var(--e2); align-items: center; margin-top: var(--e4); padding-top: var(--e4); border-top: 1px solid var(--trait); }
+.exo-bilan > .bouton { flex: 1 1 auto; }
+.exo-msg { font-size: .9rem; color: var(--vert); flex-basis: 100%; }
+.exo-msg:empty { flex-basis: 0; }
+
+/* ---------- 5. Trace, versions, comparaison, erreur, facultatif, cadre ---------- */
+/* Trace : sur téléphone, le code au-dessus et la mémoire en dessous */
+.trace { display: grid; grid-template-columns: minmax(0, 1fr); border-radius: var(--r-m); overflow: hidden; background: var(--ardoise); }
+.trace-code { padding: var(--pad-code); font: .92rem/1.65 var(--mono); color: var(--sur-sombre); overflow-x: auto; }
+.trace-code .ln { display: block; padding: .1rem .4rem; border-radius: 4px; white-space: pre-wrap; border-left: 2px solid transparent; }
+.trace-code .ln.actif { background: rgba(192,112,15,.22); border-left-color: var(--ambre); }
+.trace-mem { background: var(--ardoise-2); padding: var(--pad-code); color: var(--sur-sombre); }
+.trace-mem .lbl { font: 600 .78rem var(--sans); color: var(--sur-sombre-doux); margin-bottom: var(--e3); }
+.trace-etat { display: flex; flex-wrap: wrap; gap: var(--e3); min-height: 3.6rem; }
+.trace .cellule .nom { color: var(--sur-sombre-doux); }
+.trace .cellule .boite { border-color: #5D7F96; background: rgba(255,255,255,.04); color: var(--sur-sombre); }
+.trace .cellule.maj .boite { border-color: var(--ambre); background: rgba(192,112,15,.2); color: #FFE1A8; }
+.trace-vide { color: var(--sur-sombre-doux); font: .9rem var(--sans); }
+.trace-sortie {
+  margin-top: var(--e3); padding: .45rem .8rem; border-radius: var(--r-s); border-left: 3px solid var(--ambre);
+  background: var(--console); font: .86rem var(--mono); white-space: pre-wrap;
+}
+.trace-sortie::before { content: "Ce qui s'affiche"; display: block; font: .72rem var(--sans); color: var(--sur-sombre-doux); }
+.trace-cmd { display: flex; flex-wrap: wrap; gap: var(--e2); margin-top: var(--e4); }
+.trace-cmd button {
+  flex: 1 1 auto; min-height: var(--cible); padding: 0 var(--e4); border-radius: var(--r-s); cursor: pointer; touch-action: manipulation;
+  font: 600 .9rem var(--sans); background: var(--surface); color: var(--encre); border: 1px solid var(--surface);
+}
+.trace-cmd button + button { background: transparent; color: var(--sur-sombre); border-color: rgba(255,255,255,.3); }
+.trace-cmd button:hover:not(:disabled) { background: var(--accent-clair); color: var(--encre); }
+.trace-cmd button:disabled { opacity: .55; cursor: default; }
+.trace-note { color: #C4D3DC; font-size: .9rem; margin: var(--e3) 0 0; min-height: 1.4rem; }
+
+/* Versions successives : onglets (classe .versions-onglet, état .actif) */
+.versions-onglets { display: flex; gap: var(--e1); flex-wrap: wrap; }
+.versions-onglet {
+  min-height: var(--cible); padding: 0 var(--e4); cursor: pointer; touch-action: manipulation;
+  font: 600 .9rem var(--sans); color: var(--encre-doux);
+  background: transparent; border: 1px solid transparent; border-bottom: none; border-radius: var(--r-s) var(--r-s) 0 0;
+}
+.versions-onglet:hover { color: var(--encre); }
+.versions-onglet.actif { background: var(--surface); color: var(--accent-fonce); border-color: var(--trait); margin-bottom: -1px; position: relative; }
+.versions-corps { display: grid; padding: var(--pad); background: var(--surface); border: 1px solid var(--trait); border-radius: 0 var(--r-m) var(--r-m) var(--r-m); }
+.versions-ajout { margin: 0 0 var(--e3); }
+
+/* Comparaison : l'un sous l'autre sur téléphone */
+.compare-grille { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e3); }
+.compare-col { min-width: 0; padding: var(--e4); background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-m); }
+.compare-titre { font-family: var(--serif); font-weight: 700; margin: 0 0 var(--e2); }
+.compare-txt p { margin: var(--e2) 0 0; font-size: .97rem; }
+.compare-concl { font-weight: 600; margin: var(--e3) 0 0; }
+
+.erreur { display: grid; gap: 0; }
+.erreur-tete { margin: 0 0 var(--e2); font-weight: 700; font-size: .92rem; color: var(--rouge); }
+.erreur-tete.ok { color: var(--vert); margin-top: var(--e4); }
+.erreur-pourquoi { margin: var(--e3) 0 0; padding: .75rem 1rem; background: var(--rouge-clair); border-radius: var(--r-m); }
+
+/* Contenu facultatif : le pointillé dit « tu peux sauter » */
+details.depliable { padding: 0 var(--e4); background: transparent; border: 1.5px dashed var(--trait-ui); border-radius: var(--r-m); }
+details.depliable[open] { padding-bottom: var(--e4); background: var(--surface); }
+details.depliable > summary { flex-wrap: wrap; gap: 0 var(--e2); padding: var(--e2) 0; color: var(--encre); font-weight: 400; }
+.depliable-aide { flex-basis: 100%; font-size: .84rem; color: var(--encre-doux); line-height: 1.4; }
+.depliable-corps { padding-top: var(--e2); }
+
+.cadre-suivi { background: var(--surface); border: 1px solid var(--trait); }
+.cadre-suivi .k { text-transform: none; letter-spacing: 0; font-size: .92rem; color: var(--encre); }
+.cadre-code { margin: var(--e2) 0; padding: .8rem 1rem; border-radius: var(--r-s); background: var(--ardoise); color: var(--sur-sombre-doux); font: .9rem/1.7 var(--mono); overflow-x: auto; }
+.mot.connu { color: #6FE0A6; font-weight: 600; }
+.mot.inconnu { color: #8496A2; }
+.zone-eleve { color: #F3D08A; }
+.cadre-legende { font-size: .88rem; color: var(--encre-doux); }
+.cadre-legende .mot { font-family: var(--mono); padding: 0 .3rem; border-radius: 3px; background: var(--ardoise); }
+
+/* ---------- 6. Kit d'illustrations ---------- */
+.tab-visuel { display: flex; flex-direction: column; overflow-x: auto; }
+.tab-visuel .rangee { display: flex; }
+.tab-visuel .case {
+  display: grid; place-items: center; min-width: 3rem; height: 2.6rem; margin-left: -1px;
+  border: 1px solid var(--trait-ui); background: var(--surface); font-family: var(--mono);
+}
+.tab-visuel .case.surbrillance { background: var(--ambre-clair); border-color: var(--ambre); color: var(--ambre-fonce); font-weight: 600; }
+.tab-visuel .idx { min-width: 3rem; text-align: center; font: .78rem var(--mono); color: var(--encre-doux); }
+
+.umls { display: flex; flex-wrap: wrap; gap: var(--e4); align-items: flex-start; }
+.uml { min-width: 190px; background: var(--surface); border: 1.5px solid var(--encre); border-radius: 4px; font: .86rem var(--mono); }
+.uml > div { padding: .45rem .8rem; border-top: 1.5px solid var(--encre); }
+.uml > div:first-child { border-top: none; font-family: var(--serif); font-weight: 700; text-align: center; background: var(--surface-2); }
+.uml > div:first-child.abstraite { font-style: italic; }
+.uml span { display: block; white-space: nowrap; }
+.uml .lien { font-family: var(--sans); font-size: .78rem; color: var(--encre-doux); text-align: center; background: var(--surface-2); }
+.uml-fleche { align-self: center; font: .85rem var(--mono); color: var(--encre-doux); }
+
+/* Pile et tas : l'un sous l'autre sur téléphone */
+.memoire { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e4); }
+.memoire > div { padding: .9rem 1rem; background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-m); }
+.memoire .t { font-weight: 600; font-size: .82rem; color: var(--encre-doux); margin-bottom: var(--e2); }
+.objet { margin-bottom: var(--e2); padding: .5rem .7rem; border: 1.5px solid var(--ambre); background: var(--ambre-clair); border-radius: var(--r-s); font: .85rem var(--mono); }
+.objet .id { display: block; font: 700 .78rem var(--sans); color: var(--ambre-fonce); }
+
+table.donnees { width: 100%; border-collapse: collapse; font-size: .95rem; background: var(--surface); }
+table.donnees th, table.donnees td { padding: .55rem .8rem; text-align: left; border-bottom: 1px solid var(--trait); }
+table.donnees th { font-weight: 600; font-size: .88rem; color: var(--encre-doux); background: var(--surface-2); }
+table.donnees td code { font-family: var(--mono); }
+
+/* ---------- 7. Garde-fous : aucun bloc n'élargit la page (un <pre> dans une grille impose sinon sa largeur) ---------- */
+.lecon, .lecon .etape, .fin-lecon, .zone-test, .depliable-corps, .exemple-code { min-width: 0; }
+.zone-test, .depliable-corps { display: grid; grid-template-columns: minmax(0, 1fr); }
+.quiz, .predire, .trous, .ordre, .exo, .erreur, .compare, .versions, .trace, figure.code, figure.illus { min-width: 0; max-width: 100%; }
+figure.code pre, pre.ascii, .trous-code, .cadre-code { max-width: 100%; overflow-x: auto; }
