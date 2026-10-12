@@ -213,6 +213,64 @@ JR.parcours({
           "duree": 7
         }
       ]
+    },
+    {
+      "id": "m07-objectif-ds",
+      "titre": "Objectif DS : lire, prédire et écrire comme à l'examen",
+      "optionnel": true,
+      "resume": "Optionnel : lire, prédire et écrire comme au devoir surveillé.",
+      "objectifs": [
+        "lire un programme de devoir et prédire ce qu'il fait : boucles piégées, tableaux, matrices, calculs entre petits entiers",
+        "écrire sur papier une classe complète, et des méthodes static qui initialisent et affichent un objet",
+        "traduire un énoncé en plusieurs classes liées, puis lancer et rattraper ta propre exception"
+      ],
+      "lecons": [
+        {
+          "id": "m07-l01",
+          "titre": "Lire un programme comme le correcteur : le point-virgule et les accolades",
+          "duree": 7
+        },
+        {
+          "id": "m07-l02",
+          "titre": "Le tableau : une rangée de cases numérotées",
+          "duree": 7
+        },
+        {
+          "id": "m07-l03",
+          "titre": "Afficher un tableau et une matrice",
+          "duree": 7
+        },
+        {
+          "id": "m07-l04",
+          "titre": "Calculer avec byte, short et long : a + b devient un int",
+          "duree": 7
+        },
+        {
+          "id": "m07-l05",
+          "titre": "Une classe complète, comme au DS",
+          "duree": 7
+        },
+        {
+          "id": "m07-l06",
+          "titre": "Des méthodes static qui reçoivent un objet : initialiser et afficher",
+          "duree": 7
+        },
+        {
+          "id": "m07-l07",
+          "titre": "Des classes qui se connaissent",
+          "duree": 7
+        },
+        {
+          "id": "m07-l08",
+          "titre": "Relier deux classes par une troisième",
+          "duree": 7
+        },
+        {
+          "id": "m07-l09",
+          "titre": "Lancer et rattraper une exception",
+          "duree": 7
+        }
+      ]
     }
   ]
 });

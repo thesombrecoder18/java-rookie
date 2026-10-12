@@ -4,6 +4,8 @@
 > La carte complète (134 leçons) est archivée dans `docs/archive/carte-complete-134-lecons.md`. On peut y puiser des idées d'exemples, mais elle ne fait pas foi.
 > À lire avec `docs/principes.md`, `docs/format-lecon.md`, `docs/exemple/lecon-modele.js` et `docs/source-cours.md`.
 >
+> **Module 7, optionnel** (« Objectif DS », 9 leçons, 63 min) : il s'ajoute au parcours de base sans le modifier, et n'est pas compté dans les 27 leçons ni dans la durée annoncée. Il est décrit après m06 ; son origine est dans `docs/analyse-ds.md`.
+>
 > **Conventions**
 > - `mXX-lYY` = identifiant de leçon ; le titre se termine par la durée estimée.
 > - « Cours p.N » = numéro de slide. « Hors PDF » = notion absente des slides fournies : ajouter une fois par module « compare avec tes notes de cours ».
@@ -37,7 +39,8 @@
 
    Chaque fois que c'est possible, on fait le pont avec le cours d'algo (`←` devient `=`, SI devient `if`, POUR devient `for`).
 3. **L'approche objet en dernier** (m06). La partie 1 du cours (objet, classe, instance, UML) est placée **juste avant** le code objet, et non en tête : un débutant n'a rien à quoi rattacher « état, comportement, identité » tant qu'il n'a pas écrit de programme. Le module se termine par une **ouverture** : un aperçu des exceptions et des interfaces, puis la liste « pour aller plus loin ».
-4. **Hors périmètre** : tableaux, méthodes de `String`, `ArrayList`, dates, enums, JDBC. Ils sont seulement cités dans la dernière leçon.
+4. **Hors périmètre** du parcours de base : tableaux, méthodes de `String`, `ArrayList`, dates, enums, JDBC. Ils sont seulement cités dans la dernière leçon (m06-l06).
+5. **Module 7, optionnel : « Objectif DS »**. Pour ceux qui préparent le devoir surveillé : les tableaux, `ArrayList` et `throw` / `throws` y sont enseignés, parce que les DS les demandent. Le reste (méthodes de `String`, dates, enums, JDBC) demeure hors périmètre.
 
 **Le cadre `public static void main(String[] args)`.** On le recopie d'abord tel quel (m01-l01). En m01-l02, c'est un « formulaire officiel » ; le tableau ci-dessous est dans un dépliable. Chaque mot est expliqué quand il devient utile :
 
@@ -701,6 +704,208 @@ Le bloc `cadre` apparaît en m01-l02 (rien en vert), en m05-l01 (`main`, `static
 
 ---
 
+### m07-objectif-ds — (Optionnel) Objectif DS : lire, prédire et écrire comme à l'examen
+**À la fin de ce module, tu sauras…**
+- lire un programme de devoir et prédire ce qu'il fait : boucles piégées, tableaux, matrices, calculs entre petits entiers ;
+- écrire sur papier une classe complète, et des méthodes `static` qui initialisent et affichent un objet ;
+- traduire un énoncé en plusieurs classes liées, puis lancer et rattraper ta propre exception.
+
+**Prérequis** : m01 à m06. **Module optionnel**, hors des 27 leçons du parcours de base : 9 leçons de 7 min (63 min). Il n'est pas compté dans la durée annoncée.
+
+**Pourquoi ce module.** Les devoirs surveillés (DS) du cours demandent des notions que le parcours de base cite sans les enseigner (tableaux, `ArrayList`, `throw`), et une compétence qu'il entraîne peu : écrire sans compilateur. L'analyse complète est dans `docs/analyse-ds.md`. Sujets de référence : **DS 2021-2022** (quiz de 10 questions + une classe) et **DS 2022-2023** (conversions, exception, modélisation).
+
+**Règles propres au module**
+- **Comprendre, pas mémoriser : des VARIANTES, jamais les questions réelles** (décision du 2026-10-12, après `docs/qa-khint.md`). Aucune leçon ne reprend un extrait d'un sujet (`khint/sources/*-sujet.md`) : ni son code, ni ses valeurs, ni ses noms de classes, ni sa réponse. Chaque leçon entraîne le **même raisonnement** sur une autre situation (autres bornes, autres types, bibliothèque au lieu de l'école, stock au lieu du solde). Les vrais sujets restent un vrai test, dans Khint.
+- **« Ça tombe au DS »** : un seul bloc `texte` à la fin de la leçon, une phrase d'orientation **sans la réponse** : « Ce raisonnement est demandé au DS 2021-2022, exercice I, questions 1 à 3 : essaie-les dans Khint. » Lien vers `epreuve.html?e=<id>` (onglet Sujet), jamais vers `#correction`.
+- **Trois leçons de lecture** (m07-l01, m07-l03, m07-l04) : chacune donne une **méthode en trois questions**, réutilisable sur un code jamais vu.
+- **Écrire sur papier.** Dans les leçons m07-l05 à m07-l09, un exercice porte la consigne « écris d'abord sur une feuille, puis compare avec le corrigé ». Un seul exercice [créer] par leçon, toujours précédé d'un `ordre` ou d'un `trous`.
+- **La forme des sujets** : ils n'indentent pas et omettent les accolades. On entraîne la lecture sans accolades (m07-l01, m07-l03) sur du code indenté ; ailleurs, le code du site garde ses accolades.
+- **Une seule recette de saisie au clavier**, la même qu'en m03-l03 / m03-l04 et que dans les corrections des DS :
+  - un seul lecteur, `static Scanner sc = new Scanner(System.in);`, déclaré dans `Main`, hors des méthodes (jamais de `new Scanner` ni de `close()` dans une méthode) ;
+  - on lit **ligne par ligne** avec `sc.nextLine()` ; un caractère : `sc.nextLine().charAt(0)` (jamais `sc.next()`) ;
+  - après un `sc.nextInt()` ou un `sc.nextDouble()`, un `sc.nextLine();` vide avale le ⏎ ;
+  - chaque programme qui lit au clavier est prouvé avec **deux saisies successives** dans le champ `entree` (deux objets initialisés l'un après l'autre).
+- **Vocabulaire** (un seul terme par notion, celui des modules 1 à 6) : « télécommande » pour la référence, « boîte » pour la variable, `sc` pour le lecteur ; `throw` **lance**, `throws` **annonce**, `catch` **rattrape**. Paramètre objet en majuscule, comme dans les sujets (`Livre L`).
+- **Domaine des exemples** : une bibliothèque (`Livre`, `Rayon`, `Abonne`, `Emprunt`) ; pour les exercices de transfert, une boutique (`Produit`, `Client`, `Commande`, stock).
+- **Hors PDF** : tout le module. Le signaler une fois, en m07-l02 (« compare avec tes notes de cours »).
+- Les nombres lus au clavier sont des entiers dans les valeurs de test : voir le piège « virgule ou point » de m03-l03.
+
+#### m07-l01 · Lire un programme comme le correcteur : le point-virgule et les accolades (7 min)
+- **Problème** : trois programmes presque identiques donnent une erreur, un résultat inattendu et une boucle qui ne s'arrête jamais. La différence tient à un `;` et à l'endroit où le compteur est né. Tu connais déjà toutes les notions : il reste à apprendre à **lire lentement**.
+- **Notions et termes** :
+  - **corps** d'une boucle : l'instruction, ou le bloc `{ }`, qui suit la parenthèse. C'est lui qui est répété ;
+  - **instruction vide** : un `;` tout seul. Placé juste après `for (…)` ou `while (…)`, il **devient le corps** : la boucle tourne à vide ;
+  - **sans accolades**, le corps est **une seule** instruction (un `if … else` entier compte pour une seule). L'indentation ne compte pas ;
+  - à la sortie d'un `for`, le compteur vaut **la première valeur qui rend la condition fausse** ;
+  - rappel : la **portée** (m04-l04). Une variable déclarée dans les parenthèses du `for` disparaît à la fin de la boucle, avec ou sans accolades.
+  - **La méthode en trois questions** : 1. Où finit le corps de la boucle ? 2. Où chaque variable est-elle née ? 3. Que vaut le compteur à la sortie ?
+- **Illustration** : un manège. Avec le `;`, il fait ses 4 tours **à vide** ; le passager (`total = total + k`) ne monte qu'après l'arrêt.
+- **Mini-exemples** (variante : somme de 1 à 4, variables `total` et `k`) : trace de `for (k = 1; k <= 4; k++) ;` puis `total = total + k;` → 5 (et non 10) ; la même boucle sans le `;` → 10 ; `1 × 2 × 3 × 4 × 5` sans accolades → 120 (avec `k < 5` : 24).
+- **Erreur fréquente** : `for (int k = 1; k <= 4; k++) ;` suivi de `total = total + k;` → `cannot find symbol … variable k`.
+- **Confusions** : le `;` interdit après `for (…)` et `while (…)` vs le `;` **obligatoire** à la fin d'un `do … while (…);` ; indentation vs accolades.
+- **Explique-moi simplement** : une recette qui dit « remue 4 fois. » avec un point, puis « ajoute le sel ».
+- **Micro-exercices** : [trace] la boucle à vide. [prédire] deux `println` indentés sans accolades : `A A A B`. [comprendre] quiz : `while (n > 0) ;` suivi d'un bloc → boucle infinie.
+- **À retenir** : un `;` juste après `for (…)` ou `while (…)` : la boucle tourne à vide · sans accolades, le corps est une seule instruction · à la sortie, le compteur vaut la première valeur qui rend le test faux.
+- **Rappel (test)** : `rappel: "m04-l04"` (portée d'une variable de `for`).
+- **Cours** : p.27, p.41-45.
+- **Ça tombe au DS** (orientation seule) : DS 2021-2022, exercice I, questions 1, 2, 3 et 5.
+
+#### m07-l02 · Le tableau : une rangée de cases numérotées (7 min)
+- **Problème** : pour 30 notes, il faudrait `note1`, `note2`… jusqu'à `note30`, et aucune boucle ne peut les parcourir. Il faut **un seul nom** et un **numéro**.
+- **Notions et termes** :
+  - **tableau** : une rangée de cases du même type, sous un seul nom ;
+  - **indice** : le numéro d'une case. On compte **à partir de 0** ;
+  - créer : `int[] T = {12, 15, 9, 14};` (valeurs connues) ou `int[] T = new int[4];` (4 cases, qui valent 0) ;
+  - `T[i]` : la case d'indice `i` ; `T.length` : le nombre de cases (sans parenthèses) ; la dernière case est `T[T.length - 1]` ;
+  - **parcours** : `for (int i = 0; i < T.length; i++)` ;
+  - la taille est fixée à la création. `T` est une télécommande vers le tableau (m06-l02). On comprend enfin `String[] args`.
+- **Illustration** : des casiers numérotés (indices 0 à 3, `T.length = 4`).
+- **Mini-exemples** : lire `T[0]`, `T.length`, modifier `T[2]` ; la somme des cases (50) ; compter les notes ≥ 10 (`trous`).
+- **Erreur fréquente** : `i <= T.length` → à l'exécution, `ArrayIndexOutOfBoundsException: Index 4 out of bounds for length 4`.
+- **Confusions** : l'indice vs la valeur ; première case `T[0]`, dernière `T[T.length - 1]`.
+- **Explique-moi simplement** : les boîtes aux lettres d'un immeuble : une seule adresse, et un numéro de boîte.
+- **Micro-exercices** : [prédire] `T[T.length - 1]` et `T[1] + T[2]`. [trous] `for (int i = ___; i < T.___; i++)`. [prédire] un parcours sans accolades sur `ages = {18, 21, 19}` qui affiche `ages[i] + 1`.
+- **À retenir** : un tableau = des cases de même type, numérotées à partir de 0 · `T[i]` désigne une case, `T.length` donne leur nombre · le parcours va de 0 à `T.length - 1`.
+- **Rappel (test)** : `rappel: "m06-l02"` (une variable-télécommande).
+- **Cours** : hors PDF (seul `String[] args`, p.22).
+- **Ça tombe au DS** (orientation seule) : DS 2021-2022, exercice I, question 6 (à essayer après m07-l03).
+
+#### m07-l03 · Afficher un tableau et une matrice (7 min)
+- **Problème** : afficher un tableau sur une seule ligne, ou en colonne ? Et des valeurs rangées en lignes **et** en colonnes ?
+- **Notions et termes** :
+  - rappel : `print` reste sur la ligne, `println` va à la ligne (m03-l03) ; `System.out.println();` vide = « retour à la ligne » ;
+  - `"\t"` : la **tabulation** ;
+  - **matrice** : un tableau de tableaux, `int[][] m = {{1, 2, 3}, {4, 5, 6}};`. `m[i][j]` : ligne `i`, colonne `j` ; `m.length` = le nombre de lignes, `m[i].length` = le nombre de cases de la ligne `i` ;
+  - **boucles imbriquées** : pour **chaque** tour de la boucle extérieure, la boucle intérieure fait **tous** ses tours.
+  - **La méthode en trois questions** : 1. `print` ou `println` ? 2. Quelle boucle est à l'extérieur : les lignes (`i`) ou les colonnes (`j`) ? 3. Où est le retour à la ligne ?
+- **Illustration** : la grille 2 × 3 avec `m[1][2]`.
+- **Mini-exemples** : `T` affiché avec `print` et `"\t"` ; la matrice ligne par ligne ; les deux boucles échangées (`14` / `25` / `36`).
+- **Erreur fréquente** : `T[i] + '\t'` avec des apostrophes → `212418` (addition du code 9), sans message.
+- **Confusions** : `print` vs `println` ; `m.length` vs `m[i].length` ; `"\t"` (texte) vs `'\t'` (caractère, donc nombre).
+- **Explique-moi simplement** : lire une page : ligne après ligne (la boucle `i`), mot après mot (la boucle `j`).
+- **Dépliable « examen »** : des lignes de longueurs différentes (`{{1, 2, 3}, {4, 5}}`), avec un `if … else` sans accolades dans le `for` intérieur ; un tiret remplace la case manquante. Le DS appelle « vecteur » chaque ligne.
+- **Micro-exercices** : [prédire] les boucles échangées. [comprendre] quiz : `jours` affiché avec `print`, puis `println("fin")` sans accolades. [comprendre] quiz : matrice 3 × 2 avec `j` à l'extérieur (`7 9 11` / `8 10 12`).
+- **À retenir** : `print` reste sur la ligne, `println` va à la ligne, `"\t"` aligne · `m[i][j]` : ligne `i`, colonne `j` · la boucle extérieure choisit le sens.
+- **Rappel (test)** : `rappel: "m03-l03"` (`print` vs `println`).
+- **Cours** : hors PDF.
+- **Ça tombe au DS** (orientation seule) : DS 2021-2022, exercice I, questions 6 et 7.
+
+#### m07-l04 · Calculer avec byte, short et long : a + b devient un int (7 min)
+- **Problème** : `short a = 300, b = 200; short s = a + b;`. La somme vaut 500, et 500 tient largement dans un `short`. Pourtant `javac` refuse. Pourquoi ?
+- **Notions et termes** :
+  - rappel des plages : `byte` de −128 à 127, `short` de −32 768 à 32 767 (m02-l03) ;
+  - **promotion** : avant un calcul, Java convertit les `byte`, les `short` et les `char` en `int` ; si un `long` participe, le résultat est un `long` ;
+  - Java juge le **type** du résultat, pas la valeur que contiennent les variables : ranger un `int` dans un `byte` ou un `short` demande un cast. Seule exception (dépliable) : un nombre écrit directement dans le code, qui tient dans la boîte (`byte b = 100;`) ;
+  - le cast porte sur ce qui le suit **immédiatement** : `(byte) (c + d)` ;
+  - **débordement** : si la valeur ne tient pas, elle « fait le tour » (après 127 vient −128).
+  - **La méthode en trois questions** : 1. De quel type est le résultat, à droite du `=` ? 2. Rentre-t-il sans cast à gauche ? Sinon : erreur de compilation. 3. S'il y a un cast : la valeur tient-elle ? Sinon : un tour de roue.
+- **Illustration** : la table de calcul (`byte + byte ─▶ int`, `short + short ─▶ int`, `int + long ─▶ long`) et la roue du `byte`.
+- **Mini-exemples** (variantes : `short + short`, `byte` 100 + 50) : `int s1 = c + d;` (150), `(short) (c + d)` (150), `(byte) (c + d)` (−106).
+- **Erreur fréquente** : `short s = a + b;` → `incompatible types: possible lossy conversion from int to short`.
+- **Confusions** : `byte b = 100;` (accepté) vs un calcul sur des variables (refusé) ; `(byte) c + d` vs `(byte) (c + d)` ; « donner le résultat » : la bonne réponse peut être « erreur de compilation », à écrire avec sa raison.
+- **Explique-moi simplement** : à la caisse, on additionne toujours sur la grande calculette.
+- **Dépliable « examen »** : trois pièges voisins : le nombre écrit dans le code, `(byte) c + d`, et `+=` (avec un `byte x`, `x += 1` compile et donne −128 ; `x = x + 1` est refusé).
+- **Micro-exercices** : [prédire] `(byte) (127 + 2)` → −127. [comprendre] quiz : `int n = 5; byte b = n;` (erreur). [comprendre] quiz : `int a = 50; long b = 20; int s = a + b;` (erreur ; 70 avec le cast).
+- **À retenir** : `byte`, `short` et `char` deviennent des `int` dans un calcul ; avec un `long`, tout devient `long` · Java juge le type du résultat, pas sa valeur · `(type) (a + b)` ; si ça ne tient pas, un tour de roue.
+- **Rappel (test)** : `rappel: "m02-l04"` (un cast tronque).
+- **Cours** : p.25, p.30-33.
+- **Ça tombe au DS** (orientation seule) : DS 2022-2023, exercice I ; DS 2021-2022, exercice I, question 4.
+
+#### m07-l05 · Une classe complète, comme au DS (7 min)
+- **Problème** : au DS, on demande une classe entière : attributs, accesseurs, constructeur avec et sans paramètre. Tu connais chaque morceau (m06-l02 à m06-l04). Il reste à les **assembler**, dans l'ordre, sans compilateur.
+- **Notions et termes** :
+  - **le plan en trois étages** : 1. les attributs `private` ; 2. les constructeurs ; 3. les accesseurs (`get…` et `set…` : le cours dit « accesseurs » pour les deux) ;
+  - **constructeur sans paramètre** : `public Livre() { }`. Dès qu'on écrit un constructeur, celui que Java offrait disparaît (m06-l03) ;
+  - deux constructeurs = une **surcharge** (m05-l03) ;
+  - la règle de nommage : attribut `titre` → `getTitre()` et `setTitre(String titre)` ;
+  - **classe abstraite** et constructeur : pas de `new Document(…)`, mais `Document` a un constructeur, que ses filles appellent avec `super(…)` (m06-l05).
+- **Illustration** : une fiche à trois étages.
+- **Mini-exemples** (variante : classe `Livre` avec `titre` et `etat`, un `char` 'N' ou 'U') en trois versions ; `abstract class Document` et sa fille `Revue`.
+- **Erreur fréquente** (dépliable) : n'écrire que le constructeur avec paramètres, puis `new Livre()` → `constructor Livre in class Livre cannot be applied to given types;`.
+- **Confusions** : `get` vs `set` ; constructeur sans paramètre écrit à la main vs constructeur par défaut ; « abstraite » veut dire « pas de `new` », et non « pas de constructeur ».
+- **Explique-moi simplement** : une fiche vierge à remplir, ou une fiche déjà remplie d'après la couverture du livre.
+- **Micro-exercices** : [comprendre] bloc `ordre`. [trous] le getter et le setter de `auteur`. [créer] sur une feuille : une classe `Produit` (`reference`, `nom`, `prix` en `double`, `categorie` en `char`).
+- **À retenir** : trois étages : attributs `private`, constructeurs, accesseurs · le constructeur sans paramètre s'écrit dès qu'il y en a un autre · une classe abstraite a un constructeur : ses filles l'appellent avec `super(…)`.
+- **Rappel (test)** : `rappel: "m06-l03"` (reconnaître un constructeur).
+- **Cours** : p.9-15 ; code objet hors PDF.
+- **Ça tombe au DS** (orientation seule) : DS 2021-2022, exercice II, question 1 et exercice I, questions 8 à 10 ; DS 2022-2023, exercice III, question 1.
+
+#### m07-l06 · Des méthodes static qui reçoivent un objet : initialiser et afficher (7 min)
+- **Problème** : la signature est imposée, par exemple `public static void initialiserLivre(Livre L)`. La méthode est `void`. Comment le livre créé dans `main` se retrouve-t-il rempli ?
+- **Notions et termes** :
+  - un paramètre de type classe reçoit une **copie de la télécommande** (la référence), pas une copie de l'objet (m06-l02) ;
+  - à comparer avec un `int` : la méthode reçoit une **copie de la valeur** (m05-l02) ;
+  - ces méthodes sont `static`, dans `Main` : l'objet leur est **donné en paramètre** ; hors de la classe, elles passent par `set…` et `get…` (m06-l04) ;
+  - **la recette de saisie** (voir les règles du module) : un seul `static Scanner sc`, déclaré dans la classe, hors des méthodes ; `sc.nextLine()` partout ; un caractère : `sc.nextLine().charAt(0)` ;
+  - « initialiser dynamiquement » : pas un terme précis de Java ; on le comprend comme « pendant l'exécution », donc au clavier.
+- **Illustration** : deux télécommandes (`livre1` dans `main`, `L` dans la méthode), un seul objet.
+- **Mini-exemples** (classe `Livre` de m07-l05) : `afficherLivre(Livre L)` ; `initialiserLivre(Livre L)` appelée **deux fois** (saisie : `Sous l'orage ⏎ U ⏎ Une si longue lettre ⏎ N ⏎`). Le contraste : `ajouter(int pages)` (main ne voit rien) vs `ajouter(Livre L)` (l'objet a changé).
+- **Erreur fréquente** : écrire `L = new Livre();` dans la méthode : aucun message, mais l'objet de `main` reste vide.
+- **Attention, piège** (dépliable) : un `new Scanner(System.in)` par méthode échoue quand la saisie est fournie d'un coup ; `close()` dans la méthode ferme aussi le clavier.
+- **Confusions** : `afficherLivre(livre1)` (static) vs `livre1.afficher()` (instance) ; copie de la valeur vs copie de la télécommande ; `next()` (laisse le ⏎) vs `nextLine()`.
+- **Explique-moi simplement** : le double de la clé de ta chambre, contre la photocopie d'une note.
+- **Micro-exercices** : [prédire] `ajouter(pages)` puis `ajouter(livre1)` : 200, puis 210. [trous] `L.___(sc.nextLine());` et `sc.nextLine().___(0)`. [créer] sur une feuille : ajouter l'auteur à `initialiserLivre` et à `afficherLivre` (corrigé prouvé avec deux livres).
+- **À retenir** : une méthode qui reçoit un objet reçoit sa télécommande · méthode `static` = l'objet arrive en paramètre, et on passe par `get…` / `set…` · un seul `static Scanner sc` ; tout se lit avec `sc.nextLine()`.
+- **Rappel (test)** : `rappel: "m05-l02"` (paramètre et argument).
+- **Cours** : p.44, p.49-50, p.58-59 ; code objet hors PDF.
+- **Ça tombe au DS** (orientation seule) : DS 2021-2022, exercice II, questions 2 et 3 ; DS 2022-2023, exercice III, questions 2 et 4.
+
+#### m07-l07 · Des classes qui se connaissent (7 min)
+- **Problème** : « Chaque livre est rangé dans un et un seul rayon. À l'inverse, un rayon contient plusieurs livres. » Comment écrire « appartient à » et « contient plusieurs » ?
+- **Notions et termes** (4 notions ; la classe de liaison est en m07-l08) :
+  - **de l'énoncé aux classes** : ce qui est « décrit par… » devient une classe, ses caractéristiques et ses liens deviennent des attributs ;
+  - **attribut objet** : un attribut dont le type est une de tes classes. `private Rayon rayon;` dans `Livre` (une télécommande vers son rayon). « A un », et non « est un » (`extends`, m06-l05) ;
+  - « **plusieurs** » → une liste : `ArrayList<Livre>`, créée à la déclaration (`= new ArrayList<>()`) ; `import java.util.ArrayList;` ; `add(…)`, `size()` ;
+  - **for-each** : `for (Livre livre : R.getLivres()) { … }`, « pour chaque livre de la liste ».
+- **Illustration** : le tableau « L'énoncé dit… / Tu écris… ».
+- **Mini-exemples** : `Livre` avec son `rayon` (`livre1.getRayon().getNom()` → `Romans`) ; `Rayon` avec sa liste (2 livres) ; `afficherLivres(Rayon R)` avec un for-each.
+- **Erreur fréquente** : déclarer la liste sans `= new ArrayList<>()` → `NullPointerException` au premier `add` (la télécommande ne désigne aucune liste).
+- **Confusions** : « est un » vs « a un » ; tableau (taille fixe, `T[i]`, `T.length`) vs `ArrayList` (grandit, `get(i)`, `size()`) : dépliable.
+- **Explique-moi simplement** : l'étiquette au dos du livre dit son rayon ; le rayon tient une liste de ses livres.
+- **Micro-exercices** : [trous] le for-each de `afficherLivres`. [créer] sur une feuille : `Livre` et `Rayon` **en entier, avec leurs liens** (constructeur sans paramètre, `get` et `set` de chaque attribut, liste comprise).
+- **À retenir** : « appartient à un » = un attribut dont le type est une de tes classes · « plusieurs » = une `ArrayList`, créée avec `new`, parcourue avec un for-each · un lien est un attribut comme un autre : il a son `get` et son `set`.
+- **Rappel (test)** : `rappel: "m06-l05"` (la relation « est un »).
+- **Cours** : p.7-10 ; hors PDF pour le code.
+- **Ça tombe au DS** (orientation seule) : DS 2022-2023, exercice III, questions 1 et 5 (à essayer après m07-l08).
+
+#### m07-l08 · Relier deux classes par une troisième (7 min)
+- **Problème** : « Un abonné emprunte plusieurs livres. Pour chaque emprunt, on note sa durée, comprise entre 1 et 21 jours. » La durée ne décrit ni l'abonné seul, ni le livre seul. Où la ranger ?
+- **Notions et termes** (2 notions) :
+  - **classe de liaison** : une information qui dépend de **deux** objets mérite **sa propre classe**. `Emprunt` a deux attributs objet (`abonne`, `livre`) et la valeur (`jours`) ; l'abonné tient la liste de ses emprunts (`ArrayList<Emprunt>`) ;
+  - la méthode `static` qui enregistre le lien, **en trois temps** : **lire** la valeur et la redemander tant qu'elle est hors limites (`do … while`, m04-l05), puis `sc.nextLine();` ; **créer** l'objet de liaison et le remplir ; le **ranger** dans la liste (`A.getEmprunts().add(emprunt)`).
+- **Illustration** : `Abonne ──a plusieurs──▶ Emprunt ──▶ Livre`, « un Emprunt = 1 abonné + 1 livre + 1 durée ».
+- **Mini-exemples** : les classes `Emprunt` et `Abonne` ; le programme complet `initialiserEmprunt(Abonne A, Livre L)`, dans le chemin principal, prouvé avec deux emprunts et un titre lu entre les deux (saisie : `30 ⏎ 14 ⏎ Une si longue lettre ⏎ 7 ⏎`).
+- **Attention, piège** : sans le `sc.nextLine();` après `nextInt()`, la ligne lue ensuite serait vide (m03-l04).
+- **Confusions** : ranger la valeur dans l'une des deux classes (une seule boîte ne suffit pas) vs dans la classe de liaison ; créer l'objet de liaison sans le ranger (il est perdu à la fin de la méthode).
+- **Explique-moi simplement** : le registre de prêt : chaque ligne réunit un abonné, un livre et une durée.
+- **Micro-exercices** : [comprendre] quiz : dans quelle classe ranger la durée ? [trous] `sc.___();`, `___ Emprunt()`, `.___(emprunt)`. [créer] sur une feuille, autre situation : la classe `Commande` (client, produit, quantité de 1 à 10) et `initialiserCommande(Client C, Produit P)` (corrigé prouvé avec deux commandes).
+- **À retenir** : une information qui dépend de deux objets mérite sa propre classe : la classe de liaison · trois temps : lire la valeur contrôlée, créer l'objet de liaison, le ranger dans une liste · après `nextInt()` ou `nextDouble()` : un `sc.nextLine();` vide.
+- **Rappel (test)** : `rappel: "m04-l05"` (la condition d'un `do … while` de validation).
+- **Cours** : hors PDF.
+- **Ça tombe au DS** (orientation seule) : DS 2022-2023, exercice III, questions 1 et 3.
+
+#### m07-l09 · Lancer et rattraper une exception (7 min)
+- **Problème** : `retirer(20, 30)` rend −10 sans broncher. La méthode **voit** le problème (retirer 30 articles d'un stock de 20), mais ce n'est pas à elle de décider quoi faire : c'est à celui qui l'appelle. Il lui faut un moyen de **signaler**.
+- **Notions et termes** :
+  - rappel : une exception est un objet qui décrit un problème ; `try` / `catch` la rattrape (m06-l06) ;
+  - `throw new …(…);` **lance** une exception : la méthode s'arrête aussitôt ;
+  - **sa propre classe d'exception** : `class StockInsuffisantException extends Exception`, avec un constructeur qui transmet le message à la mère par `super(message)` (m06-l05) ;
+  - `throws`, dans la signature : la méthode **annonce** qu'elle peut lancer cette exception. C'est la **propagation** ;
+  - **exception vérifiée** : le compilateur **oblige** celui qui appelle à choisir : la rattraper avec `try` / `catch` (l'**interception**), ou l'annoncer à son tour ;
+  - `e.getMessage()` rend le message donné à la création.
+- **Illustration** : l'alarme remonte de `retirer` vers `main` ; la fin du `try` est sautée.
+- **Mini-exemples** (variante : un stock, « Stock insuffisant ») : la classe d'exception ; `retirer(int stock, int quantite) throws StockInsuffisantException` ; le `try` / `catch` dans `main`.
+- **Erreur fréquente** : appeler `retirer(…)` hors d'un `try` → `unreported exception StockInsuffisantException; must be caught or declared to be thrown`. Dépliable : en oubliant `throws`, le même message apparaît sur la ligne du `throw`, avec un second sur la ligne du `catch` (« is never thrown »).
+- **Confusions** : `throw` (dans le corps, suivi d'un **objet** : on lance) vs `throws` (dans la signature, suivi d'un **type** : on annonce) ; propager vs intercepter ; `ArithmeticException` (m06-l06 : Java n'oblige à rien) vs une exception vérifiée.
+- **Explique-moi simplement** : l'alarme incendie : on la tire (`throw`), l'affichette l'annonce (`throws`), les pompiers interviennent (`catch`).
+- **Micro-exercices** : [prédire] deux retraits dans le même `try` (15, puis le message ; « Fin » sauté). [trous] `throw` ou `throws`. [modifier] sur une feuille : un programme qui sert deux clients avec la recette de saisie (`sc.nextInt(); sc.nextLine();`), à protéger (saisie : `30 ⏎ 5 ⏎`).
+- **À retenir** : `throw new …` lance, `throws` annonce dans la signature · sa propre exception : une classe qui `extends Exception`, avec `super(message)` · celui qui appelle rattrape avec `try` / `catch`.
+- **Rappel (test)** : `rappel: "m06-l06"` (la sortie d'un `try` / `catch`).
+- **Cours** : hors PDF.
+- **Ça tombe au DS** (orientation seule) : DS 2022-2023, exercice II.
+
+---
+
 ## Confusions classiques → leçon qui les traite
 
 | Confusion | Leçon |
@@ -725,6 +930,15 @@ Le bloc `cadre` apparaît en m01-l02 (rien en vert), en m05-l01 (`main`, `static
 | copier la télécommande ≠ copier l'objet | m06-l02 |
 | méthode vs constructeur ; `nom = nom` sans `this` | m06-l03 |
 | attribut sans mot-clé ≠ `private` | m06-l04 |
+| `;` après `for (…)` (boucle à vide) vs `;` final du `do…while` ; indentation vs accolades | m07-l01 |
+| indice vs valeur ; première case `T[0]`, dernière `T[T.length - 1]` | m07-l02 |
+| `m.length` vs `m[i].length` ; `"\t"` (texte) vs `'\t'` (caractère, donc nombre) | m07-l03 |
+| `byte b = 100;` (accepté) vs `byte s = a + b;` (refusé) ; `(byte) a + b` vs `(byte) (a + b)` | m07-l04 |
+| constructeur sans paramètre écrit vs constructeur par défaut ; abstraite ≠ sans constructeur | m07-l05 |
+| `afficherLivre(livre1)` (static) vs `livre1.afficher()` (instance) ; copie de la valeur vs copie de la télécommande ; `next()` vs `nextLine()` pour un `char` | m07-l06 |
+| « est un » (`extends`) vs « a un » (attribut objet) ; tableau vs `ArrayList` | m07-l07 |
+| valeur rangée dans l'une des deux classes vs dans la classe de liaison ; créer l'objet sans le ranger dans la liste | m07-l08 |
+| `throw` (lancer) vs `throws` (annoncer) ; propager vs intercepter | m07-l09 |
 
 ## Glossaire minimal (terme → leçon de 1re définition)
 
@@ -746,12 +960,24 @@ Le bloc `cadre` apparaît en m01-l02 (rien en vert), en m05-l01 (`main`, `static
 | encapsulation, `private`, get / set, `public`, `protected`, paquetage | m06-l04 | héritage, `extends`, `super`, classe mère / fille | m06-l05 |
 | exception, `try` / `catch`, interface, `implements`, tableau (mention) | m06-l06 | | |
 
+**Module 7 (optionnel)**
+
+| Terme | Leçon | Terme | Leçon |
+|---|---|---|---|
+| corps d'une boucle, instruction vide | m07-l01 | tableau (déf.), indice, `T.length`, parcours | m07-l02 |
+| `ArrayIndexOutOfBoundsException` (message) | m07-l02 | tabulation `"\t"`, matrice, boucles imbriquées | m07-l03 |
+| `byte`, `short` (repris des dépliables de m02), promotion, débordement | m07-l04 | constructeur sans paramètre, accesseurs (get et set), classe abstraite (reprise de m06-l05) | m07-l05 |
+| objet en paramètre (copie de la télécommande), `sc.nextLine().charAt(0)`, lecteur `static` | m07-l06 | attribut objet, `ArrayList`, `add` / `size()` / `get(i)`, for-each | m07-l07 |
+| `NullPointerException` (message) | m07-l07 | classe de liaison, « lire, créer, ranger » | m07-l08 |
+| `throw`, `throws`, propagation, interception, exception vérifiée | m07-l09 | `unreported exception …` (message) | m07-l09 |
+
 Vérification de la relecture :
 - **`new`** (m03-l03) et **`import`** sont des recettes, expliquées en m06-l02 ; `import` est seulement décrit comme « le rayon où trouver l'outil ».
 - **`static`** et **`public`** sont écrits dès m01 (cadre), avec le calendrier ci-dessus.
 - **« exception »** n'apparaît en m03-l03 que comme le nom affiché par Java (« erreur d'exécution ») ; il est défini en m06-l06.
 - **`String`** n'est que « le type des textes ».
-- **[créer]** : le seul (m05-l02) est précédé d'un `trous`.
+- **[créer]** : le seul du parcours de base (m05-l02) est précédé d'un `trous`. En m07, un [créer] par leçon d'écriture (m07-l05 à m07-l08), toujours précédé d'un `ordre` ou d'un `trous`.
+- **Module 7** : `byte` et `short` n'étaient définis que dans un dépliable de m02-l03 : m07-l04 les redéfinit. `null` est défini en m06-l03 (quiz), « classe abstraite » dans un dépliable de m06-l05 : m07-l05 la redéfinit. `<Livre>` (m07-l07) est présenté comme « le type des éléments », sans le mot « générique ». Un attribut `static` (le lecteur `sc`, m07-l06) est présenté comme « déclaré dans la classe, hors des méthodes : toutes le partagent ».
 
 ## Récapitulatif des ⚠ du cours
 
@@ -769,7 +995,7 @@ Vérification de la relecture :
 | p.28 « portée classe » | oui (dépliable « examen ») | m06-l02 |
 | p.5 C++ « normalisé ANSI » | oui (dépliable « culture ») | m06-l01 |
 | p.26 `float pi` / `double pi` (même nom) | oui (`attention`) | m02-l03 |
-| p.44 `sc.nextLine().charAt(0)` | **non** : la lecture d'un `char` au clavier est hors périmètre | — |
+| p.44 `sc.nextLine().charAt(0)` | oui : la recette du cours est la bonne (`next()` laisserait le ⏎) ; dépliable « examen » de m03-l03, puis chemin principal de m07-l06 | m03-l03, m07-l06 |
 
 ## Calendrier des rappels (une question `rappel` dans le test, à partir de m03)
 
@@ -785,3 +1011,8 @@ Vérification de la relecture :
 | m04-l04 | m03-l02 | m06-l04 | m04-l02 |
 | m04-l05 | m03-l01 | m06-l05 | m05-l02 |
 | | | m06-l06 | m04-l05 |
+| m07-l01 | m04-l04 | m07-l06 | m05-l02 |
+| m07-l02 | m06-l02 | m07-l07 | m06-l05 |
+| m07-l03 | m03-l03 | m07-l08 | m04-l05 |
+| m07-l04 | m02-l04 | m07-l09 | m06-l06 |
+| m07-l05 | m06-l03 | | |
