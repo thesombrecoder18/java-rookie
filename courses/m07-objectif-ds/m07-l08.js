@@ -1,0 +1,60 @@
+JR.lecon({
+  id: "m07-l08",
+  titre: "Relier deux classes par une troisième",
+  duree: 7,
+  objectif: "Ranger une information qui dépend de deux objets, et la saisir au clavier.",
+  sections: [
+    {
+      titre: "Le problème",
+      blocs: [
+        { type: "pourquoi", html: "« Un abonné emprunte plusieurs livres. Pour chaque emprunt, on note sa durée, entre 1 et 21 jours. » Où ranger la durée ?" },
+        { type: "quiz", question: "Dans quelle classe ?", options: [
+          { t: "<code>int jours</code> dans <code>Abonne</code>", pourquoi: "Un abonné fait plusieurs emprunts, chacun avec sa durée : une seule boîte ne suffit pas." },
+          { t: "<code>int jours</code> dans <code>Livre</code>", pourquoi: "Un livre est emprunté par plusieurs abonnés, l'un après l'autre : une seule boîte ne suffit pas non plus." },
+          { t: "Dans une troisième classe, <code>Emprunt</code>", ok: true, pourquoi: "Exact : la durée dépend de deux objets à la fois." }
+        ] }
+      ]
+    },
+    {
+      titre: "La classe de liaison",
+      blocs: [
+        { type: "illus", ascii: " Abonne ──a plusieurs──▶ Emprunt ──▶ Livre\n                         jours\n\n un Emprunt = 1 abonné + 1 livre + 1 durée", legende: "Emprunt relie les deux classes." },
+        { type: "texte", html: "Une <strong>classe de liaison</strong> réunit deux autres classes et porte ce qui dépend des deux : deux attributs objet (deux télécommandes) et la valeur. L'abonné, lui, tient la liste de ses emprunts." },
+        { type: "code", run: "fichier", copier: false, contexte: "import java.util.ArrayList;\n\nclass Livre { }\n", code: "class Emprunt {\n    private Abonne abonne;\n    private Livre livre;\n    private int jours;\n\n    public Emprunt() { }\n\n    public Abonne getAbonne() { return abonne; }\n    public void setAbonne(Abonne abonne) { this.abonne = abonne; }\n    public Livre getLivre() { return livre; }\n    public void setLivre(Livre livre) { this.livre = livre; }\n    public int getJours() { return jours; }\n    public void setJours(int jours) { this.jours = jours; }\n}\n\nclass Abonne {\n    private ArrayList<Emprunt> emprunts = new ArrayList<>();\n\n    public ArrayList<Emprunt> getEmprunts() { return emprunts; }\n}", surligne: [2, 3, 4, 17], lignes: [null, "Qui emprunte : une télécommande vers l'abonné.", "Quoi : une télécommande vers le livre.", "La valeur qui dépend des deux.", null, "Le plan en trois étages, comme toujours.", null, null, null, null, null, null, null, null, null, null, "« Plusieurs emprunts » : une liste, créée tout de suite.", null, null, null] },
+        { type: "simple", html: "<p>Pense au registre de prêt, à l'accueil de la bibliothèque. Chaque ligne réunit un abonné, un livre et une durée : une ligne, c'est un objet <code>Emprunt</code>. Le registre entier, c'est la liste.</p>" }
+      ]
+    },
+    {
+      titre: "Lire, créer, ranger",
+      blocs: [
+        { type: "texte", html: "Enregistrer un emprunt se fait en trois temps : <strong>lire</strong> la durée, en la redemandant tant qu'elle est hors limites (<code>do … while</code>, <a href=\"lecon.html?l=m04-l05\">module 4</a>) ; <strong>créer</strong> l'objet de liaison ; le <strong>ranger</strong> dans la liste de l'abonné." },
+        { type: "code", run: "fichier", titre: "Deux emprunts (« Copier » ajoute les classes) · saisie : 30 ⏎ 14 ⏎ Une si longue lettre ⏎ 7 ⏎", entree: "30\n14\nUne si longue lettre\n7\n", contexte: "import java.util.ArrayList;\nimport java.util.Scanner;\n\nclass Livre {\n    private String titre;\n\n    public Livre() { }\n    public Livre(String titre) { this.titre = titre; }\n    public String getTitre() { return titre; }\n    public void setTitre(String titre) { this.titre = titre; }\n}\n\nclass Emprunt {\n    private Abonne abonne;\n    private Livre livre;\n    private int jours;\n\n    public Emprunt() { }\n\n    public Abonne getAbonne() { return abonne; }\n    public void setAbonne(Abonne abonne) { this.abonne = abonne; }\n    public Livre getLivre() { return livre; }\n    public void setLivre(Livre livre) { this.livre = livre; }\n    public int getJours() { return jours; }\n    public void setJours(int jours) { this.jours = jours; }\n}\n\nclass Abonne {\n    private ArrayList<Emprunt> emprunts = new ArrayList<>();\n\n    public ArrayList<Emprunt> getEmprunts() { return emprunts; }\n}\n", code: "public class Main {\n    static Scanner sc = new Scanner(System.in);\n\n    public static void initialiserEmprunt(Abonne A, Livre L) {\n        int jours;\n        do {\n            System.out.println(\"Durée pour \" + L.getTitre() + \" (1 à 21) ?\");\n            jours = sc.nextInt();\n        } while (jours < 1 || jours > 21);\n        sc.nextLine();\n\n        Emprunt emprunt = new Emprunt();\n        emprunt.setAbonne(A);\n        emprunt.setLivre(L);\n        emprunt.setJours(jours);\n\n        A.getEmprunts().add(emprunt);\n    }\n\n    public static void main(String[] args) {\n        Abonne awa = new Abonne();\n        Livre livre1 = new Livre(\"Sous l'orage\");\n        Livre livre2 = new Livre();\n        initialiserEmprunt(awa, livre1);\n        System.out.println(\"Titre du second livre ?\");\n        livre2.setTitre(sc.nextLine());\n        initialiserEmprunt(awa, livre2);\n        for (Emprunt emprunt : awa.getEmprunts()) {\n            System.out.println(emprunt.getLivre().getTitre() + \" : \" + emprunt.getJours() + \" jours\");\n        }\n    }\n}", sortie: "Durée pour Sous l'orage (1 à 21) ?\nDurée pour Sous l'orage (1 à 21) ?\nTitre du second livre ?\nDurée pour Une si longue lettre (1 à 21) ?\nSous l'orage : 14 jours\nUne si longue lettre : 7 jours", surligne: [8, 10, 12, 17], lignes: [null, "Le lecteur unique, partagé par toutes les méthodes.", null, null, null, "1. Lire : on redemande…", null, null, "… tant que la durée est hors limites : 30 est refusé, 14 accepté.", "Un nextLine() vide avale le ⏎ laissé par nextInt().", null, "2. Créer l'objet de liaison, puis le remplir.", "L'abonné reçu en paramètre.", "Le livre reçu en paramètre.", "La valeur contrôlée.", null, "3. Ranger : sans cette ligne, l'emprunt est perdu à la fin de la méthode.", null, null, null, null, null, null, null, null, "Ce titre est bien lu, grâce au nextLine() vide.", null, null, null, null, null, null] },
+        { type: "attention", html: "Après <code>nextInt()</code> ou <code>nextDouble()</code>, toujours un <code>sc.nextLine();</code> vide : sans lui, le titre du second livre serait lu vide (<a href=\"lecon.html?l=m03-l04\">module 3</a>)." }
+      ]
+    },
+    {
+      titre: "À toi, sur une feuille",
+      blocs: [
+        { type: "trous", run: "fichier", contexte: "import java.util.ArrayList;\nimport java.util.Scanner;\n\nclass Livre { }\n\nclass Emprunt {\n    private Abonne abonne;\n    private Livre livre;\n    private int jours;\n\n    public void setAbonne(Abonne abonne) { this.abonne = abonne; }\n    public void setLivre(Livre livre) { this.livre = livre; }\n    public void setJours(int jours) { this.jours = jours; }\n}\n\nclass Abonne {\n    private ArrayList<Emprunt> emprunts = new ArrayList<>();\n\n    public ArrayList<Emprunt> getEmprunts() { return emprunts; }\n}\n", question: "Complète les trois temps.", code: "public class Main {\n    static Scanner sc = new Scanner(System.in);\n\n    public static void initialiserEmprunt(Abonne A, Livre L) {\n        int jours;\n        do {\n            jours = sc.nextInt();\n        } while (jours < 1 || jours > 21);\n        sc.___();\n        Emprunt emprunt = ___ Emprunt();\n        emprunt.setAbonne(A);\n        emprunt.setLivre(L);\n        emprunt.setJours(jours);\n        A.getEmprunts().___(emprunt);\n    }\n}", reponses: [["nextLine"], ["new"], ["add"]], explication: "<code>nextLine()</code> avale le ⏎, <code>new</code> crée l'objet de liaison, <code>add</code> le range dans la liste." },
+        { type: "exo", niveau: "creer", run: "fichier", entree: "12\n3\n2\n", contexte: "import java.util.ArrayList;\nimport java.util.Scanner;\n\nclass Produit {\n    private String nom;\n\n    public Produit(String nom) { this.nom = nom; }\n    public String getNom() { return nom; }\n}\n\nclass Client {\n    private ArrayList<Commande> commandes = new ArrayList<>();\n\n    public ArrayList<Commande> getCommandes() { return commandes; }\n}\n", enonce: "Autre situation : « Un client commande des produits ; pour chaque commande, on note la quantité, entre 1 et 10. » <code>Client</code> (avec <code>getCommandes()</code>) et <code>Produit</code> (avec <code>getNom()</code>) existent. <strong>Sur une feuille</strong>, écris la classe <code>Commande</code>, puis <code>public static void initialiserCommande(Client C, Produit P)</code>, et compare.", indice: "<code>Commande</code> : deux attributs objet et la quantité. La méthode : lire (<code>do … while</code>, puis <code>sc.nextLine();</code>), créer, ranger.", corrige: { code: "class Commande {\n    private Client client;\n    private Produit produit;\n    private int quantite;\n\n    public Commande() { }\n\n    public Client getClient() { return client; }\n    public void setClient(Client client) { this.client = client; }\n    public Produit getProduit() { return produit; }\n    public void setProduit(Produit produit) { this.produit = produit; }\n    public int getQuantite() { return quantite; }\n    public void setQuantite(int quantite) { this.quantite = quantite; }\n}\n\npublic class Main {\n    static Scanner sc = new Scanner(System.in);\n\n    public static void initialiserCommande(Client C, Produit P) {\n        int quantite;\n        do {\n            System.out.println(\"Quantité de \" + P.getNom() + \" (1 à 10) ?\");\n            quantite = sc.nextInt();\n        } while (quantite < 1 || quantite > 10);\n        sc.nextLine();\n\n        Commande commande = new Commande();\n        commande.setClient(C);\n        commande.setProduit(P);\n        commande.setQuantite(quantite);\n\n        C.getCommandes().add(commande);\n    }\n\n    public static void main(String[] args) {\n        Client client1 = new Client();\n        initialiserCommande(client1, new Produit(\"Riz\"));\n        initialiserCommande(client1, new Produit(\"Lait\"));\n        System.out.println(client1.getCommandes().size() + \" commandes\");\n    }\n}", sortie: "Quantité de Riz (1 à 10) ?\nQuantité de Riz (1 à 10) ?\nQuantité de Lait (1 à 10) ?\n2 commandes", html: "Le <code>main</code> n'était pas demandé : il prouve que la méthode sert deux fois de suite. Saisie : <code>12 ⏎ 3 ⏎ 2 ⏎</code> (12 est refusé)." } },
+        { type: "texte", html: "<strong>Ça tombe au DS.</strong> Ce raisonnement est demandé au <a href=\"epreuve.html?e=ds-2022-2023\">DS 2022-2023</a>, exercice III, questions 1 et 3 : essaie-les dans Khint." }
+      ]
+    }
+  ],
+  retenir: [
+    "Une information qui dépend de deux objets mérite sa propre classe : la classe de liaison.",
+    "Trois temps : lire, créer, ranger.",
+    "Après <code>nextInt()</code> ou <code>nextDouble()</code> : un <code>sc.nextLine();</code> vide."
+  ],
+  test: [
+    { type: "quiz", question: "« Un médecin reçoit plusieurs patients. Pour chaque consultation, on note le prix. » Où ranger le prix ?", options: [
+      { t: "Dans <code>Medecin</code>", pourquoi: "Un médecin donne plusieurs consultations : une seule boîte ne suffit pas." },
+      { t: "Dans <code>Patient</code>", pourquoi: "Un patient peut consulter plusieurs fois : une seule boîte ne suffit pas." },
+      { t: "Dans une classe <code>Consultation</code>", ok: true, pourquoi: "Exact : une classe de liaison." }
+    ] },
+    { type: "quiz", rappel: "m04-l05", question: "Quelle fin de <code>do … while</code> <strong>redemande</strong> une durée hors de 1 à 21 ?", options: [
+      { t: "<code>while (jours &gt;= 1 &amp;&amp; jours &lt;= 21);</code>", pourquoi: "Cette condition est vraie pour une bonne durée : on redemanderait les valeurs correctes." },
+      { t: "<code>while (jours &lt; 1 || jours &gt; 21);</code>", ok: true, pourquoi: "Exact : on recommence tant que la valeur est trop petite <em>ou</em> trop grande." }
+    ] }
+  ]
+});
