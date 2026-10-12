@@ -10,7 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
 import vm from "node:vm";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 
 const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 const ARGS = process.argv.slice(2);
@@ -189,8 +189,9 @@ function preparer(x) {
   const mode = x.run;
   const brut = (x.contexte ? x.contexte + "\n" : "") + x.code;
   const refusCompil = mode === "erreur" || mode === "erreur-main" || mode === "erreur-classe" || mode === "erreur-fichier";
-  const execErreur = mode === "erreur-execution";
-  const base = execErreur || mode === "erreur" ? "main" : mode.replace(/^erreur-/, "");
+  /* x.execErreur : preuve « plante à l'exécution » écrite dans un autre mode que main (fichier, classe) */
+  const execErreur = mode === "erreur-execution" || !!x.execErreur;
+  const base = mode === "erreur-execution" || mode === "erreur" ? "main" : mode.replace(/^erreur-/, "");
   const imports = x.sansImports ? "" : IMPORTS;
   let source, classe = "Main", fichier = "Main.java";
   if (base === "main") {
@@ -254,7 +255,15 @@ async function verifierExtrait(x) {
     return;
   }
   if (c.code !== 0) return signaler(nom, "ne compile pas :\n" + x.code + "\n--- javac ---\n" + c.err.split("\n").slice(0, 6).join("\n"));
-  if (!p.classe) return;
+  if (!p.classe) {
+    if (x.boucleInfinie) signaler(nom, "preuve « boucle-infinie » : aucun main à exécuter");
+    return;
+  }
+  if (x.boucleInfinie) {
+    const b = await lancer("java", [p.classe], { cwd: dir, entree: x.entree, delai: 3000 });
+    if (!/délai dépassé/.test(b.err)) signaler(nom, "annoncé comme BOUCLE INFINIE, mais le programme se termine :\n" + x.code + "\n  sortie : " + JSON.stringify(norm(b.out)));
+    return;
+  }
   const r = await lancer("java", ["-Dfile.encoding=UTF-8", "-Dstdout.encoding=UTF-8", "-Duser.language=fr", "-Duser.country=FR", p.classe], { cwd: dir, entree: x.entree });
   if (p.execErreur) {
     if (r.code === 0) signaler(nom, "devait lever une exception à l'exécution, mais s'exécute normalement");
@@ -268,15 +277,69 @@ async function verifierExtrait(x) {
     signaler(nom, `sortie annoncée ≠ sortie réelle${x.entree ? " (avec entrée clavier)" : ""}\n  annoncée : ${JSON.stringify(norm(x.attendu))}\n  réelle   : ${JSON.stringify(norm(r.out))}`);
 }
 
+/* ---------- Épreuves Khint (docs/format-epreuve.md) ---------- */
+const DOSSIER_KHINT = path.join(RACINE, "khint");
+const preuvesKhint = [];
+let nbQuestionsKhint = 0;
+function chargerEpreuves() {
+  if (!fs.existsSync(DOSSIER_KHINT)) return;
+  const fichiers = fs.readdirSync(DOSSIER_KHINT).filter((f) => /^ds-.*\.js$/.test(f) && !f.endsWith(".sujet.js")).sort();
+  for (const f of fichiers) {
+    const id = f.replace(/\.js$/, "");
+    if (filtre && !id.startsWith(filtre) && filtre !== "khint") continue;
+    const c = vm.createContext({ JR: {} });
+    c.JR.epreuve = (d) => { c.d = d; };
+    try { charger(path.join(DOSSIER_KHINT, f), c); } catch (e) { signaler(id, "erreur JavaScript : " + e.message); continue; }
+    if (!c.d || c.d.id !== id) { signaler(id, "JR.epreuve absent ou id incorrect"); continue; }
+    if (!fs.existsSync(path.join(DOSSIER_KHINT, "sources", id + "-sujet.md"))) signaler(id, "sujet absent : khint/sources/" + id + "-sujet.md");
+    for (const ex of c.d.exercices || []) for (const q of ex.questions || []) verifierQuestion(id, ex, q);
+  }
+}
+function verifierQuestion(id, ex, q) {
+  const nom = `${id} ${ex.id}-${q.id}`;
+  nbQuestionsKhint++;
+  if (!q.reponse) signaler(nom, "pas de réponse");
+  if (!q.correction?.length) signaler(nom, "pas de correction");
+  for (const l of q.lecons || []) if (!idsManifest.has(l)) signaler(nom, `leçon à revoir inexistante : ${l}`);
+  if (q.essai && q.essai.type === "quiz") verifierQuiz(nom, q.essai);
+  /* les codes des corrections sont compilés comme ceux d'une leçon */
+  lecons.push({ module: null, khint: true, data: { id: nom, sections: [{ titre: "correction", blocs: q.correction || [] }], test: q.essai ? [q.essai] : [] } });
+  const preuves = [].concat(q.preuve || []);
+  if (!preuves.length) signaler(nom, "aucune preuve (utiliser { type: \"aucune\", raison } pour une question de cours)");
+  preuves.forEach((p, k) => {
+    const ou = `preuve #${k + 1} (${p.type})`;
+    const base = { id: nom, ou, code: p.code, contexte: p.contexte || "", entree: p.entree ?? "", sansImports: !!p.sansImports };
+    if (p.type === "aucune") { if (!p.raison) signaler(nom, "preuve « aucune » sans raison"); return; }
+    if (!p.code) return signaler(nom, `${ou} : code manquant`);
+    if (p.type === "sortie") preuvesKhint.push({ ...base, run: p.run || "main", attendu: p.sortie });
+    else if (p.type === "compile") preuvesKhint.push({ ...base, run: p.run || "main" });
+    else if (p.type === "erreur") preuvesKhint.push({ ...base, run: p.run ? "erreur-" + p.run : "erreur", message: p.message });
+    else if (p.type === "erreur-execution") preuvesKhint.push({ ...base, run: p.run || "erreur-execution", execErreur: true, message: p.message });
+    else if (p.type === "boucle-infinie") preuvesKhint.push({ ...base, run: p.run || "main", boucleInfinie: true });
+    else signaler(nom, `${ou} : type de preuve inconnu`);
+    if (p.type === "sortie" && p.sortie == null) signaler(nom, `${ou} : sortie attendue manquante`);
+    if (p.type === "erreur" && !p.message) signaler(nom, `${ou} : message de javac manquant`);
+  });
+}
+/* les fichiers générés (sujets en données, corrections en .md, index) doivent être à jour */
+function verifierGenerationKhint() {
+  if (!fs.existsSync(path.join(DOSSIER_KHINT, "sources"))) return;
+  const r = spawnSync("node", [path.join(RACINE, "tools/khint.mjs"), "--verifier"], { encoding: "utf8" });
+  if (r.status !== 0) signaler("khint", (r.stderr || r.stdout || "tools/khint.mjs --verifier a échoué").trim());
+}
+
 /* ---------- Programme ---------- */
-lecons.forEach(verifierStructure);
-const tous = lecons.flatMap(extraits);
+const leconsDuParcours = lecons.slice();
+leconsDuParcours.forEach(verifierStructure);
+chargerEpreuves();
+if (!filtre || filtre === "khint" || filtre.startsWith("ds")) verifierGenerationKhint();
+const tous = lecons.flatMap(extraits).concat(preuvesKhint);
 let i = 0;
 async function ouvrier() { while (i < tous.length) await verifierExtrait(tous[i++]); }
 await Promise.all(Array.from({ length: PARALLELE }, ouvrier));
 fs.rmSync(TEMP, { recursive: true, force: true });
 
-console.log(`Leçons vérifiées : ${lecons.length} · extraits Java compilés : ${tous.length}`);
+console.log(`Leçons vérifiées : ${leconsDuParcours.length} · questions de DS vérifiées : ${nbQuestionsKhint} (${preuvesKhint.length} preuves) · extraits Java compilés : ${tous.length}`);
 if (rapportErreurs.length) console.log(`\nMessages d'erreur réels (à comparer avec les messages annoncés) :\n` + rapportErreurs.map((a) => "  - " + a).join("\n"));
 if (avertissements.length) console.log(`\n⚠ ${avertissements.length} avertissement(s) :\n` + avertissements.map((a) => "  - " + a).join("\n"));
 if (problemes.length) {
