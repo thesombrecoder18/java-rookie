@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1D5E86">
+<title>Télécharger en PDF — Khint · Java Rookie</title>
+<meta name="description" content="Version imprimable d'une épreuve ou de sa correction : choisis « Enregistrer en PDF » dans la fenêtre d'impression.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/composants.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/grand-ecran.css">
+<link rel="stylesheet" href="assets/css/khint.css">
+</head>
+<body>
+
+<div class="impression-aide no-print">
+  <div class="encadre">
+    <span class="k">Télécharger en PDF</span>
+    <p>Appuie sur le bouton ci-dessous. Dans la fenêtre qui s'ouvre, choisis <strong>Enregistrer en PDF</strong> (à la place du nom d'une imprimante), puis valide : le fichier arrive dans tes téléchargements.</p>
+    <p class="mut">Sur téléphone : touche le nom de l'imprimante en haut de la fenêtre, puis « Enregistrer au format PDF ».</p>
+    <div class="actions">
+      <button class="bouton" type="button" id="lancer-impression">Enregistrer en PDF</button>
+      <a class="bouton fantome" href="khint.html">Retour à Khint</a>
+    </div>
+  </div>
+</div>
+<main id="principal"><div id="impression"><p class="mut">Préparation du document…</p></div></main>
+
+<script src="assets/js/noyau.js"></script>
+<script src="assets/js/blocs.js"></script>
+<script src="assets/js/exercices.js"></script>
+<script src="assets/js/pages.js"></script>
+<script src="courses/manifest.js"></script>
+<script src="assets/js/khint.js"></script>
+<script src="khint/index.js"></script>
+</body>
+</html>

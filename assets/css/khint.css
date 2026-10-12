@@ -1,0 +1,156 @@
+/* =========================================================================
+   Khint — anciennes épreuves corrigées (khint.html, epreuve.html, imprimer.html)
+   MOBILE FIRST : les styles de base visent un téléphone ; @media (min-width) pour les écrans larges.
+   La « feuille » reproduit le document d'examen ; @media print reconstruit le PDF (A4).
+   ========================================================================= */
+
+/* ---------- Liste des épreuves ---------- */
+.khint-page { max-width: 54rem; margin: 0 auto; padding: var(--e5) var(--e4) var(--e7); }
+.khint-liste { display: grid; gap: var(--e4); margin-top: var(--e5); }
+.epreuve-carte { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-l); padding: var(--pad); box-shadow: var(--ombre); }
+.epreuve-carte h2 { margin: .1rem 0 var(--e3); font-size: 1.3rem; }
+.epreuve-annee { font-family: var(--mono); font-size: .85rem; color: var(--encre-doux); margin: 0; }
+.epreuve-exos { margin: 0 0 var(--e3); padding-left: 1.1rem; max-width: none; }
+.epreuve-exos li { margin: .2rem 0; }
+.points { font-family: var(--mono); font-size: .8rem; color: var(--ambre-fonce); background: var(--ambre-clair); border-radius: 999px; padding: .05rem .5rem; white-space: nowrap; }
+.epreuve-avance { font-size: .9rem; color: var(--vert); font-weight: 600; margin: 0 0 var(--e3); }
+.epreuve-actions { display: grid; gap: var(--e2); }
+.epreuve-actions .bouton { justify-content: center; min-height: var(--cible); }
+.epreuve-pdf { font-size: .92rem; color: var(--encre-doux); margin: var(--e3) 0 0; }
+.epreuve-pdf a { display: inline-block; padding: .45rem 0; }
+
+/* ---------- Page d'une épreuve ---------- */
+.epreuve-page { max-width: 46rem; margin: 0 auto; padding: var(--e5) var(--e4) var(--e7); min-width: 0; }
+.epreuve-page h1 { font-size: clamp(1.6rem, 6vw, 2.3rem); margin: .2rem 0 .3rem; }
+
+.onglets { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: var(--e5) 0 var(--e4); border: 1.5px solid var(--accent); border-radius: var(--r-m); overflow: hidden;
+  position: sticky; top: .4rem; z-index: 5; background: var(--surface); box-shadow: 0 2px 8px rgba(19,33,43,.12); }
+/* la barre d'onglets reste visible : les ancres doivent s'arrêter en dessous d'elle */
+.question, .exercice, .feuille-exo { scroll-margin-top: 4.2rem; }
+.onglet { min-height: var(--cible); padding: .5rem .4rem; font: 600 .95rem var(--sans); color: var(--accent-fonce); background: var(--surface); border: none; cursor: pointer; }
+.onglet[aria-selected="true"] { background: var(--accent); color: #fff; }
+.panneau { min-width: 0; }
+.panneau:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.telecharger { margin: 0 0 var(--e4); }
+.telecharger .bouton { width: 100%; justify-content: center; min-height: var(--cible); }
+
+/* ---------- La feuille d'examen (sujet fidèle au document) ---------- */
+.feuille { background: #fff; color: #111; border: 1px solid var(--trait); border-radius: var(--r-s); padding: var(--e4); box-shadow: var(--ombre);
+  font-family: Georgia, 'Times New Roman', serif; font-size: 1rem; line-height: 1.55; min-width: 0; }
+.feuille p, .feuille ul, .feuille ol { max-width: none; }
+.feuille-entete { text-align: center; font-weight: 700; margin-bottom: var(--e5); }
+.feuille-entete p { margin: .15rem 0; }
+.feuille-exo { font-family: inherit; font-size: 1.1rem; font-weight: 700; margin: var(--e5) 0 var(--e3); text-decoration: underline; text-underline-offset: 3px; }
+.feuille-question { margin: var(--e4) 0 var(--e2); }
+.feuille-question .num { font-weight: 700; }
+.feuille-code { font-family: var(--mono); font-size: .86rem; line-height: 1.5; margin: var(--e2) 0 var(--e3); padding: .6rem .8rem; background: #F6F7F8; border-left: 3px solid #C9D1D6;
+  white-space: pre; overflow-x: auto; max-width: 100%; }
+.feuille-cases { list-style: none; padding: 0; margin: var(--e2) 0 var(--e3); display: grid; gap: .45rem; }
+.feuille-cases li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6rem; align-items: start; margin: 0; }
+.feuille-cases .case { width: 1rem; height: 1rem; border: 1.5px solid #333; margin-top: .25rem; flex: none; }
+.feuille-page { border-top: 1px dashed #B7C0C6; margin: var(--e5) 0 var(--e4); padding-top: .3rem; text-align: center; font: .72rem var(--mono); color: #6B7780; }
+.feuille-page.fin { margin-bottom: 0; }
+
+/* ---------- La correction ---------- */
+.correction { min-width: 0; }
+.exercice { margin-top: var(--e6); }
+.exercice > h2 { font-size: 1.3rem; margin: 0 0 var(--e3); display: flex; flex-wrap: wrap; gap: .5rem; align-items: baseline; }
+.methode { background: var(--accent-clair); border-radius: var(--r-m); padding: .7rem 1rem; max-width: none; }
+.question { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-l); padding: var(--e4); margin-top: var(--e4); min-width: 0; }
+.question.comprise { border-color: var(--vert-trait); }
+.question h3 { margin: 0 0 var(--e2); font-size: 1.05rem; color: var(--accent-fonce); }
+.question-enonce > *, .question-solution > *, .question-essai > * { margin-top: 0; margin-bottom: var(--e3); max-width: 100%; min-width: 0; }
+.question-essai { border-top: 1px dashed var(--trait-ui); margin-top: var(--e3); padding-top: var(--e3); }
+.essai-titre { font: 700 .78rem var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--accent); }
+details.voir-correction { margin-top: var(--e3); border-top: 1px solid var(--trait); }
+details.voir-correction > summary { cursor: pointer; font-weight: 700; color: var(--accent-fonce); min-height: var(--cible); display: flex; align-items: center; list-style: none; }
+details.voir-correction > summary::-webkit-details-marker { display: none; }
+details.voir-correction > summary::before { content: "▸"; margin-right: .5rem; color: var(--accent); }
+details.voir-correction[open] > summary::before { content: "▾"; }
+.reponse { background: var(--vert-clair); border-left: 4px solid var(--vert-trait); border-radius: var(--r-s); padding: .6rem .9rem; font-weight: 600; max-width: none; }
+.reponse .k { display: block; font: 700 .72rem var(--sans); letter-spacing: .04em; text-transform: uppercase; color: var(--vert); }
+.ambigu { border-left: 4px solid var(--ambre); background: var(--ambre-clair); }
+.ambigu .k { color: var(--ambre-fonce); }
+.revoir { font-size: .93rem; }
+
+/* Sur petit écran, le code d'un rappel d'énoncé passe à la ligne plutôt que d'être coupé */
+.question-enonce figure.code pre, .question-enonce figure.code .ln { white-space: pre-wrap; word-break: break-word; }
+.tag.blanc { background: var(--ambre-clair); color: var(--ambre-fonce); }
+.epreuve-annee .tag { margin-right: .3rem; font-family: var(--sans); }
+
+/* ---------- Page d'impression (à l'écran) ---------- */
+.impression-aide { max-width: 46rem; margin: 0 auto; padding: var(--e4); }
+.impression-aide .encadre { background: var(--ambre-clair); border-left: 4px solid var(--ambre); }
+.impression-aide .actions { display: grid; gap: var(--e2); margin-top: var(--e3); }
+.impression-aide .bouton { justify-content: center; min-height: var(--cible); }
+#impression { max-width: 46rem; margin: 0 auto; padding: 0 var(--e4) var(--e7); }
+#impression .question { break-inside: avoid-page; }
+
+/* ---------- Écrans plus larges ---------- */
+@media (min-width: 640px) {
+  .epreuve-actions { grid-template-columns: 1fr 1fr; }
+  .feuille { padding: var(--e6) var(--e6); }
+  .telecharger .bouton { width: auto; }
+  .impression-aide .actions { grid-template-columns: auto auto; justify-content: start; }
+}
+@media (min-width: 960px) {
+  .khint-liste { grid-template-columns: 1fr 1fr; }
+  .onglets { top: 4.4rem; }
+  .question, .exercice, .feuille-exo { scroll-margin-top: 8.4rem; }
+}
+
+/* ---------- Impression : c'est ici que le PDF est reconstruit ----------
+   Règles : lisible SANS les fonds (beaucoup de navigateurs ne les impriment pas), économe en encre,
+   compact (les blocs peuvent se couper entre deux pages, sauf un bloc de code court). */
+@page { size: A4; margin: 16mm 15mm 18mm; }
+@media print {
+  .impression-aide, .nav, .nav-bas, .pied, .skip, .onglets, .telecharger, .code-copier, .code-barre:empty,
+  .voir-correction > summary, .question .bouton, .decompo > summary, .depliable-aide { display: none !important; }
+  html, body { background: #fff !important; }
+  body { font-size: 10.5pt; line-height: 1.4; padding: 0 !important; color: #000; }
+  #impression, .epreuve-page { max-width: none; padding: 0; margin: 0; }
+  #impression * { box-shadow: none !important; }
+  a { color: inherit; text-decoration: none; }
+
+  /* le sujet */
+  .feuille { border: none; padding: 0; border-radius: 0; font-size: 11pt; }
+  .feuille-page { display: none; }                      /* les sauts de page du document d'origine ne sont pas rejoués */
+  .feuille-page.fin { display: block; border-top: 1px solid #777; margin-top: 14pt; padding-top: 4pt; height: auto; }
+  .feuille-code { background: #fff; border: 1px solid #999; border-left: 3px solid #555; white-space: pre-wrap; overflow: visible; font-size: 9.5pt; }
+  .feuille-exo, .feuille-question { break-after: avoid; }
+  .feuille-cases li, .feuille-code { break-inside: avoid; }
+
+  /* la correction */
+  .correction { font-size: 10pt; }
+  .exercice { margin-top: 14pt; break-before: auto; }
+  .exercice > h2 { font-size: 13pt; border-bottom: 1.5px solid #000; padding-bottom: 2pt; break-after: avoid; }
+  .question, #impression .question { border: none; border-top: 1px solid #999; border-radius: 0; padding: 6pt 0 0; margin-top: 10pt; break-inside: auto; background: none; }
+  .question h3 { font-size: 11pt; color: #000; break-after: avoid; }
+  .question-enonce > *, .question-solution > * { margin-bottom: 6pt; }
+  .points { border: 1px solid #777; background: none; color: #000; }
+  .methode, .reponse, .encadre, .erreur-pourquoi, details.simple, details.depliable {
+    background: none !important; border: 1px solid #999 !important; border-left: 4px solid #333 !important; border-radius: 0; padding: 4pt 8pt; }
+  .methode, .reponse, .encadre, .erreur-pourquoi, details.simple { break-inside: avoid; }
+  .reponse { font-weight: 700; }
+  .reponse .k, .encadre .k { color: #000 !important; }
+  .cle { border-left: 4px solid #000; break-inside: avoid; }
+
+  /* le code : fond blanc, texte noir, quelle que soit la coloration à l'écran */
+  figure.code, .console, .trace, .trace-code, .trace-mem { background: #fff !important; color: #000 !important; border-radius: 0 !important; }
+  figure.code { border: 1px solid #777; margin: 4pt 0; break-inside: avoid; }
+  figure.code.faux { border: 1.5px dashed #000; }
+  figure.code pre { padding: 5pt 7pt; font-size: 8.8pt; line-height: 1.35; white-space: pre-wrap; overflow: visible; word-break: break-word; }
+  figure.code .ln { white-space: pre-wrap; }
+  figure.code *, .console, .java, .java * { color: #000 !important; background: none !important; }
+  .java .kw { font-weight: 700; }
+  .java .cm { font-style: italic; color: #444 !important; }
+  .code-titre, .console::before { color: #333 !important; }
+  .console { border: 1px solid #777; border-left: 3px solid #000; font-size: 8.8pt; margin: 2pt 0 6pt; padding: 3pt 7pt; white-space: pre-wrap; break-inside: avoid; }
+  .erreur-tete { color: #000; }
+  .compare-grille { display: block; }
+  .compare-col { border: 1px solid #999; margin-bottom: 4pt; break-inside: avoid; }
+  pre.ascii { font-size: 8.5pt; }
+  figure.illus { border: 1px solid #999; break-inside: avoid; }
+  .cellule .boite { border: 1px solid #000 !important; background: none !important; color: #000 !important; }
+  .revoir { font-size: 9pt; color: #333; }
+}
