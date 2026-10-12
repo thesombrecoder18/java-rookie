@@ -214,10 +214,15 @@
 
     var global = document.getElementById("progres-global");
     if (global) {
-      var pct = liste.length ? Math.round((nbFinies / liste.length) * 100) : 0;
+      /* la progression affichée porte sur le parcours de base ; les modules optionnels sont comptés à part */
+      var base = liste.filter(function (l) { return !l.module.optionnel; });
+      var option = liste.filter(function (l) { return l.module.optionnel; });
+      var finiesBase = base.filter(function (l) { return P.estFinie(l.id); }).length;
+      var finiesOption = option.filter(function (l) { return P.estFinie(l.id); }).length;
+      var pct = base.length ? Math.round((finiesBase / base.length) * 100) : 0;
       global.innerHTML = '<div class="barre-lecon"><span class="barre-rempli" style="width:' + pct + '%"></span></div>' +
-        "<p>" + nbFinies + " leçon" + (nbFinies > 1 ? "s" : "") + " terminée" + (nbFinies > 1 ? "s" : "") +
-        " sur " + liste.length + "</p>";
+        "<p>" + finiesBase + " leçon" + (finiesBase > 1 ? "s" : "") + " terminée" + (finiesBase > 1 ? "s" : "") +
+        " sur " + base.length + (option.length ? " · module optionnel : " + finiesOption + " / " + option.length : "") + "</p>";
     }
     var reprendre = document.getElementById("reprendre");
     if (reprendre && proch) {

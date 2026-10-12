@@ -43,7 +43,8 @@ JR.lecon({
           { type: "erreur", run: "erreur-fichier", code: "public class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}", message: "error: cannot find symbol\n  symbol:   class Scanner", explication: "Traduction : « symbole introuvable : la classe Scanner ». L'<code>import</code> a été oublié : Java ne sait pas dans quel rayon chercher l'outil.", correction: "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n    }\n}" }
         ] },
         { type: "depliable", genre: "examen", titre: "Fermer le lecteur (slide 59)", blocs: [
-          { type: "cours", html: "Le cours termine en fermant le lecteur avec <code>sc.close();</code>, quand on n'a plus rien à lire.", ref: "slide 59" }
+          { type: "cours", html: "Le cours termine en fermant le lecteur avec <code>sc.close();</code>, quand on n'a plus rien à lire.", ref: "slide 59" },
+          { type: "texte", html: "Pour lire un seul caractère (slide 44) : <code>char sexe = sc.nextLine().charAt(0);</code> (le premier caractère de la ligne lue). Évite <code>sc.next().charAt(0)</code> : comme <code>nextInt()</code>, <code>next()</code> laisse le ⏎ en attente, et le <code>nextLine()</code> suivant lirait une ligne vide (le piège du ⏎, à la <a href=\"lecon.html?l=m03-l04\">leçon suivante</a>)." }
         ] }
       ]
     }

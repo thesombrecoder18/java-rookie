@@ -51,7 +51,7 @@ JR.lecon({
     {
       titre: "La suite du chemin",
       blocs: [
-        { type: "illus", ascii: " ● tu es ici : les bases\n │\n ├─▶ tableaux : ranger 30 notes\n ├─▶ String : equals au lieu de ==\n ├─▶ ArrayList : une liste qui grandit\n ├─▶ enum : des valeurs fixes\n ├─▶ dates : LocalDate\n ├─▶ exceptions vérifiées : throws\n └─▶ JDBC : les bases de données", legende: "Chaque nouvelle notion se construit sur ce que tu sais déjà." },
+        { type: "illus", ascii: " ● tu es ici : les bases\n │\n ├─▶ tableaux : ranger 30 notes ★\n ├─▶ String : equals au lieu de ==\n ├─▶ ArrayList : une liste qui grandit ★\n ├─▶ enum : des valeurs fixes\n ├─▶ dates : LocalDate\n ├─▶ exceptions vérifiées : throws ★\n └─▶ JDBC : les bases de données\n ★ module 7, optionnel", legende: "★ <a href=\"lecon.html?l=m07-l02\">Tableaux</a>, <a href=\"lecon.html?l=m07-l07\">ArrayList</a> et <a href=\"lecon.html?l=m07-l09\">throws</a> : au module 7, optionnel." },
         { type: "cle", html: "Tu sais écrire un programme Java, le découper en méthodes et le penser en objets : la base de tout le reste." }
       ]
     }

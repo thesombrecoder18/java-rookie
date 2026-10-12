@@ -36,7 +36,8 @@ JR.lecon({
       blocs: [
         { type: "exo", niveau: "corriger", run: "fichier", enonce: "Copie ce programme et corrige les deux défauts du constructeur, pour afficher <code>Adama SECK</code>.", code: "class Etudiant {\n    String nom;\n\n    void Etudiant(String nom) {\n        nom = nom;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Etudiant e = new Etudiant(\"Adama SECK\");\n        System.out.println(e.nom);\n    }\n}", indice: "Supprime <code>void</code>, puis écris <code>this.nom = nom;</code>.", corrige: { code: "class Etudiant {\n    String nom;\n\n    Etudiant(String nom) {\n        this.nom = nom;\n    }\n}\n\npublic class Main {\n    public static void main(String[] args) {\n        Etudiant e = new Etudiant(\"Adama SECK\");\n        System.out.println(e.nom);\n    }\n}", sortie: "Adama SECK" } },
         { type: "depliable", genre: "plus", titre: "Plusieurs constructeurs", blocs: [
-          { type: "texte", html: "Une classe peut avoir plusieurs constructeurs, avec des paramètres différents : c'est de la surcharge, comme pour les méthodes. <code>Etudiant(String nom)</code> et <code>Etudiant(String nom, int age)</code> peuvent coexister." }
+          { type: "code", run: "fichier", copier: false, code: "class Etudiant {\n    String nom;\n\n    Etudiant() { }\n    Etudiant(String nom) { this.nom = nom; }\n}", lignes: [null, null, null, "Le constructeur sans paramètre : il faut maintenant l'écrire toi-même.", "Un second constructeur, avec un paramètre : c'est de la surcharge, comme pour les méthodes.", null] },
+          { type: "texte", html: "<code>new Etudiant()</code> et <code>new Etudiant(\"Adama SECK\")</code> sont alors tous les deux acceptés." }
         ] }
       ]
     }

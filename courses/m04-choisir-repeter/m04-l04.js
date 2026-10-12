@@ -40,10 +40,11 @@ JR.lecon({
     {
       titre: "Où vit une variable ?",
       blocs: [
-        { type: "cle", html: "La <strong>portée</strong> d'une variable, c'est l'ensemble des instructions où elle existe (slide 27) : de sa déclaration jusqu'à la <code>}</code> de son bloc." },
+        { type: "cle", html: "La <strong>portée</strong> d'une variable, c'est l'ensemble des instructions où elle existe (slide 27) : de sa déclaration jusqu'à la <code>}</code> de son bloc ; pour une variable déclarée dans un <code>for</code>, jusqu'à la fin de la boucle." },
         { type: "erreur", code: "for (int i = 1; i <= 3; i++) {\n    System.out.println(i);\n}\nSystem.out.println(i);", message: "error: cannot find symbol\n  symbol:   variable i", explication: "Traduction : « symbole introuvable : la variable i ». Le <code>i</code> créé dans le <code>for</code> n'existe que jusqu'à la <code>}</code> de la boucle : après, il est hors de sa portée." },
         { type: "depliable", genre: "plus", titre: "Autres erreurs fréquentes", blocs: [
-          { type: "erreur", code: "for (int i = 0, i < 5, i++) {\n    System.out.println(i);\n}", message: "error: ';' expected", explication: "Traduction : « ; attendu ». Les trois parties du <code>for</code> sont séparées par des points-virgules, pas des virgules.", correction: "for (int i = 0; i < 5; i++) {\n    System.out.println(i);\n}" }
+          { type: "erreur", code: "for (int i = 0, i < 5, i++) {\n    System.out.println(i);\n}", message: "error: ';' expected", explication: "Traduction : « ; attendu ». Les trois parties du <code>for</code> sont séparées par des points-virgules, pas des virgules.", correction: "for (int i = 0; i < 5; i++) {\n    System.out.println(i);\n}" },
+          { type: "attention", html: "Jamais de <code>;</code> juste après <code>for (…)</code> : la boucle tourne à vide, et l'instruction suivante ne s'exécute qu'une fois, après la boucle." }
         ] }
       ]
     }
