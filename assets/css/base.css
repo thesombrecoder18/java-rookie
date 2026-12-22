@@ -1,3 +1,5 @@
+@font-face { font-family: Inter; src: url(../fonts/inter.woff2); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: JetBrains; src: url(../fonts/jetbrains-mono.woff2); font-weight: 100 800; font-display: swap; }
 /* =========================================================================
    Java Rookie — styles, MOBILE FIRST
    Règle : la pédagogie passe avant la décoration.
@@ -23,18 +25,18 @@
 /* ---------- 1. Jetons ---------- */
 :root {
   /* neutres */
-  --fond: #E9EEF1;          /* fond de page */
+  --fond: #f6f7fb;          /* fond de page */
   --surface: #FFFFFF;       /* cartes, blocs interactifs */
-  --surface-2: #F2F5F7;     /* encadrés neutres */
-  --encre: #13212B;         /* texte principal (14:1 sur --fond) */
-  --encre-doux: #44545F;    /* texte secondaire (6.7:1 sur --fond) */
-  --trait: #D5DDE2;         /* séparateurs décoratifs */
+  --surface-2: #eff1f8;     /* encadrés neutres */
+  --encre: #0e1330;         /* texte principal (14:1 sur --fond) */
+  --encre-doux: #454d70;    /* texte secondaire (6.7:1 sur --fond) */
+  --trait: #e1e4ef;         /* séparateurs décoratifs */
   --trait-ui: #73838E;      /* bord des champs et options (>= 3:1) */
 
   /* bleu : action */
-  --accent: #1D5E86;
-  --accent-fonce: #123F5C;
-  --accent-clair: #E3EEF5;
+  --accent: #3d5afe;
+  --accent-fonce: #2f48e6;
+  --accent-clair: #e9edff;
 
   /* vert : juste */
   --vert: #1F6B45;
@@ -80,19 +82,19 @@
   --pad-code: .85rem 1rem;  /* marge intérieure des blocs de code */
   --section: 2.25rem;       /* espace au-dessus d'un grand titre */
   --onglets: 3.5rem;        /* hauteur de la barre d'onglets du bas (0 sur ordinateur) */
-  --decalage: 1rem;         /* marge de défilement vers une ancre (barre du haut collante sur ordinateur) */
+  --decalage: 4.5rem;   /* en-tête mobile */
 
   --r-s: 6px;
-  --r-m: 10px;
-  --r-l: 14px;
+  --r-m: 14px;
+  --r-l: 20px;
 
   --ombre: 0 1px 2px rgba(19,33,43,.05), 0 4px 14px rgba(19,33,43,.05);
 
   --cible: 2.75rem;         /* 44 px : zone tactile minimale */
 
-  --serif: 'Bricolage Grotesque', 'Trebuchet MS', system-ui, sans-serif;
-  --sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace;
+  --serif: var(--sans);
+  --sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: JetBrains, ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'DejaVu Sans Mono', 'Liberation Mono', monospace;
 
   --lisible: 66ch;
 }
@@ -111,7 +113,7 @@ body {
   /* la barre d'onglets fixe ne doit rien masquer en bas de page */
   padding-bottom: calc(var(--onglets) + env(safe-area-inset-bottom, 0px));
   font-family: var(--sans);
-  font-size: 1.0625rem;
+  font-size: 1rem;
   line-height: 1.7;
   color: var(--encre);
   background: var(--fond);
@@ -121,8 +123,8 @@ body {
 }
 
 h1, h2, h3, h4 { font-family: var(--serif); line-height: 1.15; color: var(--encre); font-weight: 700; text-wrap: balance; }
-h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.02em; }
-h2 { font-size: clamp(1.45rem, 3.2vw, 2rem); letter-spacing: -.01em; margin: var(--section) 0 var(--e4); }
+h1 { font-size: clamp(2rem, 5vw, 2.375rem); letter-spacing: -.02em; }
+h2 { font-size: clamp(1.45rem, 3.2vw, 1.5rem); letter-spacing: -.01em; margin: var(--section) 0 var(--e4); }
 h3 { font-size: clamp(1.15rem, 2.4vw, 1.4rem); margin: var(--e6) 0 var(--e3); }
 h4 { font-size: 1.06rem; margin: var(--e5) 0 var(--e2); }
 
@@ -220,3 +222,17 @@ hr.sep { border: none; border-top: 1px solid var(--trait); margin: var(--e7) 0; 
 .predire-lbl { display: block; font-size: .88rem; color: var(--encre-doux); margin: var(--e3) 0 var(--e1); }
 .predire-actions { display: flex; gap: var(--e2); margin-top: var(--e3); flex-wrap: wrap; align-items: center; }
 .raccourci { display: none; font-size: .8rem; color: var(--encre-doux); }   /* raccourci clavier : affiché sur ordinateur */
+
+@media screen {
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --fond: #0a0e1f; --surface: #121731; --surface-2: #1a2040;
+    --encre: #eef0ff; --encre-doux: #b4bad8; --trait: #303864;
+    --accent: #93a6ff; --accent-fonce: #afbcff; --accent-clair: #1c2450;
+    --vert: #3ddc97; --vert-clair: #10301f;
+    --rouge: #ff887f; --rouge-clair: #3a1714;
+    --ambre: #ffb454; --ambre-fonce: #ffd18d; --ambre-clair: #34240c; --ambre-trait: #876438;
+    --ardoise: #080d22; --ardoise-2: #192044; --console: #050818;
+  }
+  [data-theme="dark"] :is(.bouton:not(.fantome), .etape-n, .onglet[aria-selected="true"], ol.lecons li.fini .pastille) { color: var(--fond); }
+}

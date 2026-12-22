@@ -12,7 +12,8 @@ import os from "node:os";
 import vm from "node:vm";
 import { spawn, spawnSync } from "node:child_process";
 
-const RACINE = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+import { fileURLToPath } from "node:url";
+const RACINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ARGS = process.argv.slice(2);
 const MONTRER_ERREURS = ARGS.includes("--erreurs");
 const filtre = ARGS.find((a) => !a.startsWith("--")) || "";

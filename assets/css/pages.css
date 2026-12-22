@@ -10,36 +10,8 @@
    ========================================================================= */
 
 /* ---------- 1. Navigation ----------
-   BALISAGE À RECOPIER TEL QUEL DANS CHAQUE PAGE (juste après le lien « Aller au contenu ») :
-
-   <header class="nav">
-     <div class="nav-inner">
-       <a class="marque" href="index.html"><img class="marque-logo" src="assets/logo.svg" alt="" width="30" height="30">Java <span class="pas">Rookie</span></a>
-       <nav class="nav-liens" aria-label="Navigation principale">
-         <a href="index.html"><svg class="nav-ico" …>…</svg>Parcours</a>
-         <a href="khint.html"><svg class="nav-ico" …>…</svg>Khint</a>
-         <a href="lexique.html"><svg class="nav-ico" …>…</svg>Lexique</a>
-         <a class="nav-grand" href="index.html#le-cours">Le cours</a>
-       </nav>
-     </div>
-   </header>
-
-   (Les trois <svg> complets sont dans index.html : les copier sans les modifier.)
-
-   - UN SEUL <nav> pour les deux présentations : sur téléphone et tablette, .nav-liens est une barre
-     d'onglets fixée en bas (zone du pouce) ; à partir de 960 px, ce sont les liens en haut à droite.
-   - Seule différence entre les pages : l'attribut aria-current sur l'onglet actif.
-       aria-current="page"  sur la page elle-même (index, khint, lexique) ;
-       aria-current="true"  sur « Parcours » pour une page qui en dépend (leçon, fiche de module).
-   - .nav-grand = lien réservé à l'ordinateur (pas d'icône, masqué dans la barre d'onglets).
-   - .nav-ico = icône 24 px, décorative (aria-hidden="true"), masquée sur ordinateur.
-   - Pas de bouton « Menu », pas de JavaScript.
-   - Ne mets ni transform, ni filter, ni backdrop-filter sur .nav en dessous de 960 px :
-     la barre d'onglets (position: fixed) se fixerait à l'en-tête au lieu de l'écran.
-   - La place de la barre est réservée par le padding-bottom de <body> (jeton --onglets, base.css).
-   - Dans la balise <meta name="viewport">, garder viewport-fit=cover (encoche et barre de gestes).
-   ------------------------------------------------------------------------ */
-.nav { background: var(--fond); border-bottom: 1px solid var(--trait); }
+   Onglets sur téléphone, menu latéral sur ordinateur. */
+.nav { position: sticky; top: 0; z-index: 40; background: var(--surface); border-bottom: 1px solid var(--trait); }
 .nav-inner {
   max-width: 1180px; margin: 0 auto; min-height: 3.25rem;
   padding: var(--e1) max(var(--gouttiere), env(safe-area-inset-right, 0px)) var(--e1) max(var(--gouttiere), env(safe-area-inset-left, 0px));
@@ -199,18 +171,36 @@
 .nav-chap .suiv .dir { color: var(--accent-fonce); font-weight: 600; }
 
 /* ---------- 4. Accueil ---------- */
-.hero { background: var(--surface); border-bottom: 1px solid var(--trait); padding: var(--e5) 0 var(--e6); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--e6) var(--e7); align-items: center; }
-.hero .tag { margin-bottom: var(--e3); }
-.hero h1 { margin: 0 0 var(--e4); }
-.hero .accroche { font-size: 1.1rem; color: var(--encre-doux); max-width: 42ch; }
-.hero .cta-row { display: flex; gap: var(--e3); flex-wrap: wrap; margin-top: var(--e5); }
-.hero .cta-row .bouton { flex: 1 1 100%; min-height: 3.25rem; }   /* boutons empilés, pleine largeur */
-.hero-illus { display: grid; gap: var(--e3); background: var(--surface-2); }
-.hero-illus figcaption { margin-top: 0; }
-.progres-global { margin-top: var(--e5); max-width: 26rem; }
-.progres-global .barre-lecon { margin: 0 0 var(--e1); }
-#progres-global p { margin: 0; font-size: .9rem; color: var(--encre-doux); }
+
+.theme {
+  margin-left: auto; padding: .55rem; border: 1px solid var(--trait);
+  background: var(--surface-2); color: var(--encre); border-radius: 12px;
+  font: 600 .875rem var(--sans); min-height: 44px;
+}
+.wrap.accueil { max-width: 1024px; padding-top: 2rem; }
+.accueil h1 { font-weight: 800; margin: 0; letter-spacing: -.035em; }
+.intro { margin: .5rem 0 1.5rem; color: var(--encre-doux); }
+#reprendre {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  background: linear-gradient(135deg,#4a63ff,#2a3fd8);
+  color: white; border-radius: 20px; padding: clamp(1rem,3vw,1.75rem);
+  box-shadow: 0 18px 40px -18px #3d5afeaa; text-decoration: none; font-size: .9rem;
+}
+#reprendre small { background: #ffffff26; padding: .35rem .75rem; border-radius: 99px; font-weight: 600; }
+#reprendre strong { display: block; font-size: clamp(1.15rem,3vw,1.5rem); margin: .75rem 0 .2rem; line-height: 1.25; }
+#reprendre::after {
+  content: "→"; flex: none; display: grid; place-items: center;
+  width: 3rem; height: 3rem; border-radius: 50%; background: white; color: #2a3fd8; font-size: 1.6rem;
+}
+#reprendre:hover::after { transform: translateX(3px); }
+.progres-global { margin-top: 1.25rem; display: grid; gap: .65rem; }
+.progres-global > div {
+  background: var(--surface); padding: .85rem 1rem; border: 1px solid var(--trait);
+  border-radius: 14px; font-size: .84rem; color: var(--encre-doux);
+}
+.progres-global strong { color: var(--encre); font-size: 1.15rem; margin-right: .4rem; }
+.progres-global .barre-lecon { margin: .5rem 0 0; position: static; }
+#parcours-titre { margin-top: 1.8rem; }
 
 .accueil { padding-bottom: var(--e6); }
 .accueil > p, .accueil > h2 { max-width: var(--lisible); }
@@ -226,7 +216,7 @@
 .revoir-liste a { display: inline-block; padding: .45rem 0; }
 
 /* Parcours : une colonne lisible, les modules fermés restent compacts */
-.parcours-liste { display: grid; gap: var(--e2); margin: var(--e4) 0 var(--e6); max-width: 54rem; }
+.parcours-liste { display: grid; gap: var(--e2); margin: var(--e4) 0 var(--e6); }
 details.module { background: var(--surface); border: 1px solid var(--trait); border-radius: var(--r-m); scroll-margin-top: calc(var(--decalage) + .5rem); }
 details.module.encours { border-color: var(--accent); box-shadow: var(--ombre); }
 /* Sur téléphone : numéro, titre + résumé, chevron ; l'avancement passe sous le résumé */

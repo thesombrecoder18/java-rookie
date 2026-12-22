@@ -5,16 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#1D5E86">
+<meta name="theme-color" content="#3d5afe">
 <title>Java Rookie — Apprendre Java pas à pas, en partant de zéro</title>
 <meta name="description" content="Un parcours de petites leçons pour apprendre Java en partant de zéro : exemples courts, illustrations, questions rapides et corrections. Accompagne le cours de POO Java de l'ESP-UCAD.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/base.css">
 <link rel="stylesheet" href="assets/css/composants.css">
 <link rel="stylesheet" href="assets/css/pages.css">
 <link rel="stylesheet" href="assets/css/grand-ecran.css">
+<script src="assets/js/theme.js"></script>
 </head>
 <body>
 <a class="skip" href="#principal">Aller au contenu</a>
@@ -25,50 +23,20 @@
       <a href="index.html" aria-current="page"><svg class="nav-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><path d="M8 19h7.5a3.5 3.5 0 0 0 0-7h-7a3.5 3.5 0 0 1 0-7H16"/></svg>Parcours</a>
       <a href="khint.html"><svg class="nav-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M14 3v5h5"/><path d="m9 14.5 2 2 4-4.5"/></svg>Khint</a>
       <a href="lexique.html"><svg class="nav-ico" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6.5C10.4 5.3 8.2 4.75 5 4.75a1 1 0 0 0-1 1v11.5a1 1 0 0 0 1 1c3.2 0 5.4.55 7 1.75 1.6-1.2 3.8-1.75 7-1.75a1 1 0 0 0 1-1V5.75a1 1 0 0 0-1-1c-3.2 0-5.4.55-7 1.75z"/><path d="M12 6.5V20"/></svg>Lexique</a>
-      <a class="nav-grand" href="index.html#le-cours">Le cours</a>
+      <a class="nav-grand" href="index.html#le-cours"><svg class="nav-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11v6q6 5 12 0v-6M22 9v7"/></svg>Le cours</a>
     </nav>
   </div>
 </header>
 
 <main id="principal">
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <span class="tag">Débutant absolu · aucun prérequis en Java</span>
-      <h1>Apprendre Java, une petite leçon à la fois.</h1>
-      <p class="accroche">Les bases en 3 h environ : 27 petites leçons de 7 minutes. Une seule idée à chaque fois. Des exemples de quelques lignes, des dessins pour comprendre, et une question rapide pour vérifier que c'est acquis.</p>
-      <div class="cta-row">
-        <a class="bouton" id="reprendre" href="lecon.html">Commencer la première leçon</a>
-        <a class="bouton fantome" href="#parcours-titre">Voir le parcours</a>
-      </div>
-      <div id="progres-global" class="progres-global"></div>
-    </div>
-    <figure class="illus hero-illus" aria-label="Une variable dessinée comme une boîte étiquetée">
-      <pre class="ascii">   étiquette          contenu
-      │                 │
-      ▼                 ▼
-   ┌─────┐       ┌───────────┐
-   │ age │ ────▶ │    20     │
-   └─────┘       └───────────┘</pre>
-      <figure class="code"><pre><code class="java"><span class="ln"><span class="kw">int</span> age = <span class="num">20</span>;</span><span class="ln"><span class="ty">System</span>.out.<span class="fn">println</span>(age);</span></code></pre></figure>
-      <div class="console" data-etiquette="Ce qui s'affiche">20</div>
-      <figcaption>D'abord l'image, ensuite le code. C'est la règle de chaque leçon.</figcaption>
-    </figure>
-  </div>
-</section>
-
 <div class="wrap accueil">
-  <h2>Comment ça marche</h2>
-  <div class="grille">
-    <div class="info-carte"><div class="t">1 · Petites leçons</div><p>Chaque leçon tient en quelques minutes. Tu peux t'arrêter après n'importe laquelle : ta progression est gardée.</p></div>
-    <div class="info-carte"><div class="t">2 · Voir, puis coder</div><p>Une image mentale, puis un exemple très court, décortiqué ligne par ligne si besoin. Et l'option <strong>« Explique-moi simplement »</strong> quand une notion résiste.</p></div>
-    <div class="info-carte"><div class="t">3 · Te tester tout de suite</div><p>« Que va afficher ce code ? », « Où est l'erreur ? » : tu vérifies ta compréhension à chaque étape, sans attendre la fin.</p></div>
-  </div>
-
+  <h1>Apprendre Java</h1>
+  <p class="intro">Du premier programme aux objets en 27 leçons de 7 minutes.</p>
+  <a id="reprendre" href="lecon.html">Commencer la première leçon</a>
+  <div id="progres-global" class="progres-global"></div>
   <section id="a-revoir" class="a-revoir" hidden></section>
 
   <h2 id="parcours-titre">Le parcours</h2>
-  <p class="mut">Suis les modules dans l'ordre : chaque notion arrive au moment où tu en as besoin.</p>
   <div id="parcours" class="parcours-liste"></div>
 
   <h2 id="le-cours">Le cours officiel</h2>

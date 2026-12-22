@@ -4,7 +4,7 @@
 const { chromium } = require("playwright");
 const path = require("path");
 
-const RACINE = "file://" + path.resolve(__dirname, "..") + "/";
+const RACINE = require("node:url").pathToFileURL(path.resolve(__dirname, "..") + path.sep).href;
 const CAPTURES = process.argv[2];
 const echecs = [];
 function verifier(cond, msg) { if (!cond) echecs.push(msg); console.log((cond ? "  ✔ " : "  ✘ ") + msg); }
@@ -26,7 +26,7 @@ async function toutDevoiler(p) {
 }
 
 (async () => {
-  const nav = await chromium.launch();
+  const nav = await chromium.launch({ channel: process.env.PW_CHANNEL });
   const ctx = await nav.newContext({ permissions: ["clipboard-read", "clipboard-write"] });
 
   console.log("Accueil");
@@ -105,7 +105,7 @@ async function toutDevoiler(p) {
   console.log("Accueil après progression");
   await p.goto(RACINE + "index.html");
   verifier(!(await p.$eval("#a-revoir", (z) => z.hidden)), "la liste « À revoir » apparaît");
-  verifier((await p.textContent("#progres-global")).includes("1 leçon terminée"), "progression globale mise à jour");
+  verifier((await p.locator("#progres-global strong").allTextContents()).join("|") === "4%|1 / 27|0 / 9", "progression globale mise à jour");
 
   console.log("Fiche de module, lexique, mobile");
   await p.goto(RACINE + "module.html?m=m02-variables");
@@ -122,7 +122,7 @@ async function toutDevoiler(p) {
   verifier(!deborde, "mobile 375 px : pas de défilement horizontal de la page");
   if (CAPTURES) await mob.screenshot({ path: CAPTURES + "/lecon-mobile.png", fullPage: true });
 
-  console.log("Navigation mobile first : onglets en bas sur téléphone, liens en haut sur ordinateur");
+  console.log("Navigation mobile first : onglets en bas sur téléphone, menu latéral sur ordinateur");
   const barre = await mob.evaluate(() => {
     const n = document.querySelector(".nav-liens"), r = n.getBoundingClientRect();
     const liens = [...n.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height > 0);
@@ -154,11 +154,14 @@ async function toutDevoiler(p) {
   await large.goto(RACINE + "index.html");
   const haut = await large.evaluate(() => {
     const n = document.querySelector(".nav-liens"), r = n.getBoundingClientRect();
-    return { fixe: getComputedStyle(n).position === "fixed", top: r.top,
+    return { fixe: getComputedStyle(n).position === "fixed", lateral: r.right <= document.querySelector("main").getBoundingClientRect().left,
       liens: [...n.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height > 0).length,
       icones: [...n.querySelectorAll("svg")].filter((x) => x.getBoundingClientRect().height > 0).length };
   });
-  verifier(!haut.fixe && haut.top < 60 && haut.liens === 4 && haut.icones === 0, "ordinateur : 4 liens en haut, sans icône, pas de barre en bas");
+  verifier(!haut.fixe && haut.lateral && haut.liens === 4 && haut.icones === 4, "ordinateur : 4 liens avec icônes à gauche");
+  await large.selectOption(".theme", "dark");
+  await large.reload();
+  verifier(await large.getAttribute("html", "data-theme") === "dark", "thème conservé après rechargement");
   await large.close();
 
   console.log("Toutes les leçons à 375 px");

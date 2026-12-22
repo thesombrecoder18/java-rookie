@@ -220,14 +220,21 @@
       var finiesBase = base.filter(function (l) { return P.estFinie(l.id); }).length;
       var finiesOption = option.filter(function (l) { return P.estFinie(l.id); }).length;
       var pct = base.length ? Math.round((finiesBase / base.length) * 100) : 0;
-      global.innerHTML = '<div class="barre-lecon"><span class="barre-rempli" style="width:' + pct + '%"></span></div>' +
-        "<p>" + finiesBase + " leçon" + (finiesBase > 1 ? "s" : "") + " terminée" + (finiesBase > 1 ? "s" : "") +
-        " sur " + base.length + (option.length ? " · module optionnel : " + finiesOption + " / " + option.length : "") + "</p>";
+      global.innerHTML = '<div><strong>' + pct + '%</strong> Parcours de base' +
+        '<div class="barre-lecon"><span class="barre-rempli" style="width:' + pct + '%"></span></div></div>' +
+        '<div><strong>' + finiesBase + ' / ' + base.length + '</strong> Leçons terminées</div>' +
+        '<div><strong>' + finiesOption + ' / ' + option.length + '</strong> Objectif DS</div>';
     }
     var reprendre = document.getElementById("reprendre");
     if (reprendre && proch) {
       reprendre.href = JR.lienLecon(proch.id, P.etape(proch.id));
-      reprendre.textContent = nbFinies || P.etape(proch.id) > 1 ? "Reprendre : " + proch.titre : "Commencer la première leçon";
+      var action = nbFinies || P.etape(proch.id) > 1 ? "Reprendre" : "Commencer";
+      reprendre.innerHTML = '<span><small>' + action + ' · Module ' + JR.numModule(proch.im) +
+        '</small><strong>' + esc(proch.titre) + '</strong>Leçon ' + (proch.il + 1) + ' sur ' +
+        proch.module.lecons.length + ' · ' + proch.duree + ' min</span>';
+    } else if (reprendre) {
+      reprendre.href = "khint.html";
+      reprendre.textContent = "Parcours terminé ! Réviser avec Khint";
     }
     rendreARevoir();
 
