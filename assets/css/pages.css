@@ -285,3 +285,30 @@ details.module .fiche-lien { margin: 0; padding: var(--e1) var(--e4) var(--e4) 1
   .nav, .pied, .no-print, .skip { display: none !important; }
   body { background: #fff; padding-bottom: 0; }
 }
+
+/* Bilan du parcours complet */
+button#reprendre { width: 100%; font-family: inherit; border: 0; text-align: left; cursor: pointer; }
+.bilan {
+  margin: auto; width: min(28rem, 92vw); max-height: 92dvh; overflow: auto;
+  color: var(--encre); background: var(--surface); text-align: center;
+  border: 1px solid var(--trait); border-radius: 24px; padding: clamp(1rem, 5vw, 2rem);
+}
+.bilan::backdrop { background: rgb(5 9 33 / 66%); }
+.trophee { font-size: 4rem; line-height: 1.25; }
+.bilan h2 { margin: .75rem 0; letter-spacing: -.035em; }
+.bilan p { color: var(--encre-doux); font-size: .95rem; }
+.resultats {
+  display: grid; gap: .35rem; margin: 1rem 0; padding: 1rem;
+  background: var(--surface-2); border-radius: 14px; font-size: .9rem;
+}
+.resultats strong::before { content: "✓ "; color: var(--vert); }
+.bilan .bouton { width: 100%; margin-top: .5rem; }
+.fermer-bilan {
+  position: absolute; top: .4rem; right: .4rem; width: 44px; height: 44px;
+  background: transparent; border: 0; color: var(--encre-doux); font-size: 1.6rem; cursor: pointer;
+}
+.pluie { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.pluie i { position: absolute; top: -14px; width: 7px; height: 12px; background: #667aff; animation: confetti 1.8s ease-in forwards; }
+.pluie i:nth-child(3n) { background: #ffb32e; }
+.pluie i:nth-child(3n+1) { background: #23c997; }
+@keyframes confetti { to { transform: translateY(95vh) rotate(580deg) rotateX(720deg); } }

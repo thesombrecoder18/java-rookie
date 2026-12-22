@@ -112,6 +112,42 @@
     if (h) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
   }
 
+  function parcoursTermine() {
+    var lecons = JR.toutesLecons();
+    return lecons.length > 0 && lecons.every(function (l) { return P.estFinie(l.id); });
+  }
+
+  function ouvrirBilan() {
+    var bilan = el("dialog", "bilan",
+      '<div class="pluie" aria-hidden="true"></div>' +
+      '<div class="trophee" aria-hidden="true">🏆</div>' +
+      '<h2 id="titre-bilan">Bravo, tu as terminé Java Rookie !</h2>' +
+      '<p>Du premier programme aux objets, tu as parcouru toutes les bases de Java.</p>' +
+      '<div class="resultats"><strong>' + JR.toutesLecons().length + ' leçons terminées</strong>' +
+      '<strong>' + JR.modules.length + ' modules complétés</strong><strong>100 % du parcours accompli</strong></div>' +
+      '<a class="bouton" href="index.html#parcours-titre">Réviser mes connaissances</a>' +
+      '<a class="bouton fantome" href="khint.html">M’entraîner sur Khint</a>');
+    bilan.setAttribute("aria-labelledby", "titre-bilan");
+    var fermer = u.bouton("fermer-bilan", "×", function () { bilan.close(); });
+    fermer.setAttribute("aria-label", "Fermer le bilan");
+    bilan.appendChild(fermer);
+    bilan.addEventListener("close", function () { bilan.remove(); });
+    bilan.querySelectorAll("a").forEach(function (a) {
+      a.addEventListener("click", function () { bilan.close(); });
+    });
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      var pluie = bilan.firstChild;
+      for (var i = 0; i < 40; i++) {
+        var papier = el("i");
+        papier.style.left = Math.random() * 100 + "%";
+        papier.style.animationDelay = Math.random() * 0.8 + "s";
+        pluie.appendChild(papier);
+      }
+    }
+    document.body.appendChild(bilan);
+    bilan.showModal();
+  }
+
   function finDeLecon(data, pos) {
     var fin = el("section", "fin-lecon");
     fin.id = "fin";
@@ -132,7 +168,14 @@
     var valider = el("div", "valider");
     var etat = el("p", "valider-etat");
     etat.setAttribute("role", "status");
-    var bFini = u.bouton("bouton", "", function () { P.finir(data.id); maj(); sommaireModule(pos); });
+    function terminer() {
+      if (P.estFinie(data.id)) return;
+      P.finir(data.id);
+      maj();
+      sommaireModule(pos);
+      if (parcoursTermine()) ouvrirBilan();
+    }
+    var bFini = u.bouton("bouton", "", terminer);
     var annuler = u.bouton("lien-bouton", "marquer comme non terminée", function () {
       P.annuler(data.id); P.memoriserEtape(data.id, 1); maj(); sommaireModule(pos);
     });
@@ -142,15 +185,15 @@
       bFini.disabled = f;
       annuler.hidden = !f;
       var suiv = pos.suiv;
-      etat.innerHTML = f ? "Bien joué. " + (suiv ? "Si tu es fatigué, arrête-toi ici : ta progression est gardée. " +
-        "La prochaine leçon dure environ " + (suiv.duree || 6) + " min." : "Tu as terminé tout le parcours. Bravo !") : "";
+      etat.textContent = f && parcoursTermine() ? "Tu as terminé tout le parcours. Bravo !" : f ? "Bien joué. " + (suiv ? "Si tu es fatigué, arrête-toi ici : ta progression est gardée. " +
+        "La prochaine leçon dure environ " + (suiv.duree || 6) + " min." : "Retrouve les leçons restantes dans le parcours.") : "";
     }
     if (nbTest) {
       var resolus = 0;
       fin.addEventListener("jr-resolu", function (e) {
         if (!zoneTest.contains(e.target)) return;
         resolus++;
-        if (resolus >= nbTest && !P.estFinie(data.id)) { P.finir(data.id); maj(); sommaireModule(pos); }
+        if (resolus >= nbTest) terminer();
       });
     }
     maj();
@@ -233,8 +276,9 @@
         '</small><strong>' + esc(proch.titre) + '</strong>Leçon ' + (proch.il + 1) + ' sur ' +
         proch.module.lecons.length + ' · ' + proch.duree + ' min</span>';
     } else if (reprendre) {
-      reprendre.href = "khint.html";
-      reprendre.textContent = "Parcours terminé ! Réviser avec Khint";
+      var bilan = u.bouton("", '<span><strong>🏆 Parcours terminé !</strong>Voir mon bilan</span>', ouvrirBilan);
+      bilan.id = "reprendre";
+      reprendre.replaceWith(bilan);
     }
     rendreARevoir();
 

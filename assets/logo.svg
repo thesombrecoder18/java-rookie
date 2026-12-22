@@ -1,19 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="t">
-  <title id="t">Java Rookie</title>
-  <!-- vapeur (café) -->
-  <g fill="none" stroke="#C0700F" stroke-width="3.2" stroke-linecap="round">
-    <path d="M24 19c-3.2-2.8 3.2-5.2 0-9"/>
-    <path d="M32 19c-3.2-2.8 3.2-5.2 0-9"/>
-    <path d="M40 19c-3.2-2.8 3.2-5.2 0-9"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Java Rookie</title>
+  <defs>
+    <linearGradient id="indigo" x2=".8" y2="1">
+      <stop stop-color="#536eff"/><stop offset="1" stop-color="#293dd8"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#indigo)"/>
+  <g fill="none" stroke="white" stroke-width="4" stroke-linecap="round">
+    <path d="M44 26h4a7 7 0 0 1 0 14h-5"/>
+    <path d="M24 16c-4-4 4-5 0-9m10 9c-4-4 4-5 0-9" stroke-width="3"/>
+    <path d="M14 54h30"/>
   </g>
-  <!-- tasse -->
-  <path d="M12 24h40v13a15 15 0 0 1-15 15h-10a15 15 0 0 1-15-15z" fill="#1D5E86"/>
-  <path d="M51 28.5h3.5a6.5 6.5 0 0 1 0 13H50" fill="none" stroke="#1D5E86" stroke-width="4.2" stroke-linecap="round"/>
-  <!-- accolades : le code dans la tasse -->
-  <g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M27 29.5c-2.6 0-3.2 1.2-3.2 3.2v1.6c0 1.6-.9 2.4-2.6 2.4c1.7 0 2.6.8 2.6 2.4v1.6c0 2 .6 3.2 3.2 3.2"/>
-    <path d="M37 29.5c2.6 0 3.2 1.2 3.2 3.2v1.6c0 1.6.9 2.4 2.6 2.4c-1.7 0-2.6.8-2.6 2.4v1.6c0 2-.6 3.2-3.2 3.2"/>
-  </g>
-  <!-- soucoupe -->
-  <path d="M8 57h44" stroke="#C0700F" stroke-width="3.2" stroke-linecap="round"/>
+  <path fill="white" d="M12 21h34v15a13 13 0 0 1-13 13h-8a13 13 0 0 1-13-13Z"/>
+  <path fill="none" stroke="#354bea" stroke-width="3.4" stroke-linecap="round" d="M25 27c-6 0 0 7-6 7 6 0 0 7 6 7m8-14c6 0 0 7 6 7-6 0 0 7-6 7"/>
 </svg>
