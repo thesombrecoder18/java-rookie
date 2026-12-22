@@ -158,7 +158,9 @@ async function toutDevoiler(p) {
       liens: [...n.querySelectorAll("a")].filter((a) => a.getBoundingClientRect().height > 0).length,
       icones: [...n.querySelectorAll("svg")].filter((x) => x.getBoundingClientRect().height > 0).length };
   });
-  verifier(!haut.fixe && haut.lateral && haut.liens === 4 && haut.icones === 4, "ordinateur : 4 liens avec icônes à gauche");
+  verifier(!haut.fixe && haut.lateral && haut.liens === 3 && haut.icones === 3, "ordinateur : 3 liens avec icônes à gauche");
+  await large.getByRole("link", { name: "À propos", exact: true }).click();
+  verifier(large.url().endsWith("#le-cours") && await large.isVisible("h2#le-cours"), "À propos ouvre la présentation depuis le pied de page");
   await large.selectOption(".theme", "dark");
   await large.reload();
   verifier(await large.getAttribute("html", "data-theme") === "dark", "thème conservé après rechargement");

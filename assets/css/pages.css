@@ -48,7 +48,6 @@
   background: var(--accent); border-radius: 0 0 3px 3px;
 }
 .nav-ico { width: 1.5rem; height: 1.5rem; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
-.nav-liens a.nav-grand { display: none; }
 
 /* ---------- 2. Pied de page ---------- */
 .pied { border-top: 1px solid var(--trait); background: var(--surface); margin-top: var(--e7); }
